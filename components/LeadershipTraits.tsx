@@ -1,0 +1,91 @@
+import svgPaths from "../imports/svg-iavjxaax8g";
+
+const traits = [
+  {
+    icon: (
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
+        <g>
+          <path d={svgPaths.p1dee4500} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+          <path d={svgPaths.p1fa92f00} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+          <path d={svgPaths.p230c5e00} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+        </g>
+      </svg>
+    ),
+    title: "Hungry",
+    description: "Leaders are self-motivated and driven, always seeking to do more and achieve greater results. They have an insatiable desire to learn, grow, and make an impact."
+  },
+  {
+    icon: (
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
+        <g>
+          <path d={svgPaths.p27a3200} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+          <path d={svgPaths.p3c1b880} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+          <path d={svgPaths.p16bbf900} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+          <path d={svgPaths.p2ee517c0} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+        </g>
+      </svg>
+    ),
+    title: "Humble",
+    description: "Leaders lack excessive ego, sharing credit freely and defining success collectively. They prioritize the team's achievements over personal recognition."
+  },
+  {
+    icon: (
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
+        <g>
+          <path d={svgPaths.p18cb7e80} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+          <path d={svgPaths.p26c56780} stroke="#007161" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+        </g>
+      </svg>
+    ),
+    title: "Smart",
+    description: "Leaders demonstrate emotional intelligence, understanding people and navigating interpersonal dynamics effectively. They know how to connect with others and build strong relationships."
+  }
+];
+
+export function LeadershipTraits() {
+  return (
+    <section className="bg-white py-20">
+      <div className="max-w-[1280px] mx-auto px-8">
+        {/* Section Header */}
+        <div className="mb-12">
+          <p className="font-['DM_Sans:Medium',sans-serif] font-medium text-[14px] tracking-[0.98px] uppercase text-[#007161] mb-4" style={{ fontVariationSettings: "'opsz' 14" }}>
+            Leadership Excellence
+          </p>
+          <h2 className="font-['DM_Serif_Display:Regular',sans-serif] not-italic text-[48px] leading-[48px] text-slate-800 mb-6">
+            Essential Leadership Traits
+          </h2>
+          <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[18px] leading-[28px] text-[#5b5b5c] max-w-[754px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+            Hungry, Humble, and People Smart—these three traits are particularly important for people leaders at Clark Associates, embodying the qualities that drive effective leadership and team success.
+          </p>
+        </div>
+
+        {/* Traits Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {traits.map((trait) => (
+            <div
+              key={trait.title}
+              className="bg-white border-2 border-[rgba(0,0,0,0.1)] rounded-[10px] p-[34px]"
+            >
+              {/* Icon */}
+              <div className="w-16 h-16 bg-[rgba(0,113,97,0.1)] rounded-2xl flex items-center justify-center mb-8">
+                <div className="w-8 h-8">
+                  {trait.icon}
+                </div>
+              </div>
+
+              {/* Title */}
+              <h3 className="font-['DM_Serif_Display:Regular',sans-serif] not-italic text-[32px] leading-[32px] text-slate-800 mb-4">
+                {trait.title}
+              </h3>
+
+              {/* Description */}
+              <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[16px] leading-[24px] text-[#5b5b5c]" style={{ fontVariationSettings: "'opsz' 9" }}>
+                {trait.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
