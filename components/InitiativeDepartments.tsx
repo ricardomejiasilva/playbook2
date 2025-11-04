@@ -1,4 +1,4 @@
-import { Package, Cpu, Briefcase } from "lucide-react";
+import { Package, Cpu, Briefcase, Truck, Store } from "lucide-react";
 
 // Icon components that match the Figma designs
 export const departmentIcons = {
@@ -103,115 +103,168 @@ export const costToServeDepartments = [
 // Department data for "Elevate Our Customer Experience" initiative
 export const customerExperienceDepartments = [
   {
-    id: "supply-chain-cx",
-    name: "Supply Chain & Distribution",
-    subtitle: "Faster delivery & reliability",
-    icon: departmentIcons.supplyChain,
-    description: "Optimizing logistics to reduce delivery times and improve reliability for customer orders.",
+    id: "outbound-logistics",
+    name: "Outbound Logistics",
+    subtitle: "Delivery performance & order tracking",
+    icon: <Truck className="w-6 h-6 text-white" />, // replace with your outbound icon if available
+    description:
+      "Ensuring reliable, on-time delivery and providing customers with visibility into their orders.",
     color: "#ad46ff",
     actions: [
       {
-        title: "Click-to-Door Optimization",
-        description: "Streamlining the entire fulfillment process to reduce time from order placement to delivery."
+        title: "Delivery Performance",
+        description:
+          "Improving on-time delivery rates through better routing, carrier management, and proactive exception handling.",
       },
       {
-        title: "Delivery Reliability",
-        description: "Improving on-time delivery rates and reducing shipping errors through better tracking and quality control."
-      }
-    ]
+        title: "Order Tracking",
+        description:
+          "Providing real-time tracking information and proactive delivery updates to keep customers informed.",
+      },
+    ],
+  },
+  {
+    id: "inbound-logistics",
+    name: "Inbound Logistics",
+    subtitle: "Quality inspection & supplier standards",
+    icon: <Package className="w-6 h-6 text-white" />, // replace with inbound icon if available
+    description:
+      "Managing supplier quality and ensuring products meet standards before reaching customers.",
+    color: "#ad46ff",
+    actions: [
+      {
+        title: "Quality Inspection",
+        description:
+          "Implementing comprehensive receiving inspection processes to catch quality issues before products reach customers.",
+      },
+      {
+        title: "Supplier Standards",
+        description:
+          "Working with suppliers to establish and enforce quality standards and conduct regular performance reviews.",
+      },
+    ],
   },
   {
     id: "product-catalog-cx",
     name: "Product, Catalog & Marketing",
     subtitle: "Product quality & performance",
     icon: <Package className="w-6 h-6 text-white" />,
-    description: "Ensuring product quality and implementing comprehensive quality assurance processes.",
+    description:
+      "Ensuring product quality and implementing comprehensive quality assurance processes.",
     color: "#ad46ff",
     actions: [
       {
         title: "Quality Assurance Program",
-        description: "Establishing rigorous product testing and quality standards to reduce defects and returns."
+        description:
+          "Establishing rigorous product testing and quality standards to reduce defects and returns.",
       },
       {
         title: "Product Performance Monitoring",
-        description: "Tracking product performance metrics and customer feedback to continuously improve offerings."
-      }
-    ]
-  },
-  {
-    id: "information-technology-cx",
-    name: "Information Technology",
-    subtitle: "Digital experience enhancement",
-    icon: departmentIcons.informationTechnology,
-    description: "Building modern digital experiences and improving website functionality.",
-    color: "#ad46ff",
-    actions: [
-      {
-        title: "Website Modernization",
-        description: "Updating the e-commerce platform with improved search, navigation, and checkout experiences."
+        description:
+          "Tracking product performance metrics and customer feedback to continuously improve offerings.",
       },
-      {
-        title: "Personalization Engine",
-        description: "Implementing AI-driven personalization to show customers relevant products and content."
-      }
-    ]
-  }
+    ],
+  },
 ];
+
 
 // Department data for "Pursue Obtainable Markets" initiative
 export const obtainableMarketsDepartments = [
   {
-    id: "channels-obtainable",
-    name: "Channel Teams",
-    subtitle: "Market expansion & penetration",
-    icon: <Briefcase className="w-6 h-6 text-white" />,
-    description: "Identifying and pursuing new customer segments and geographic markets.",
+    id: "channel-leadership",
+    name: "Channel Leadership Teams",
+    subtitle: "Market expansion & customer acquisition",
+    description: "Identifying and executing growth opportunities within each distribution channel.",
+    icon: <Store className="w-6 h-6 text-white" />,
     color: "#00c950",
     actions: [
       {
-        title: "Market Analysis",
-        description: "Conducting research to identify underserved markets and customer segments with high growth potential."
+        title: "Market Expansion",
+        description: "Evaluating new geographic markets and customer segments for channel expansion, including Restaurant Store location opportunities."
       },
       {
-        title: "Channel Strategy",
-        description: "Developing targeted strategies for each channel to maximize market penetration and customer acquisition."
+        title: "Customer Acquisition",
+        description: "Developing targeted strategies to attract new customers and increase penetration in underserved segments."
       }
     ]
   },
   {
-    id: "catalog-obtainable",
-    name: "Catalog & Product",
-    subtitle: "Product expansion & assortment",
-    icon: <Package className="w-6 h-6 text-white" />,
-    description: "Expanding product offerings to serve new markets and customer needs.",
+    id: "product-catalog-marketing",
+    name: "Product Catalog & Marketing",
+    subtitle: "Category expansion & private label development",
+    description: "Expanding and optimizing product assortment to meet customer needs in target markets.",
+     
+        icon: <Package className="w-6 h-6 text-white" />,
+
     color: "#00c950",
     actions: [
       {
-        title: "Assortment Expansion",
-        description: "Adding new product categories and brands that appeal to target customer segments."
+        title: "Category Expansion",
+        description: "Identifying high-potential product categories and expanding offerings to become a more complete solution provider."
       },
       {
-        title: "Market-Specific SKUs",
-        description: "Curating product selections tailored to regional preferences and market demands."
+        title: "Private Label Development",
+        description: "Developing private label products to provide better value and differentiate our assortment."
+      },
+      {
+        title: "Market Trend Analysis",
+        description: "Staying ahead of market trends by identifying emerging products and innovative solutions customers need."
       }
     ]
   },
-  {
-    id: "marketing-obtainable",
-    name: "Marketing & Sales",
-    subtitle: "Customer acquisition & growth",
-    icon: <Cpu className="w-6 h-6 text-white" />,
-    description: "Driving customer acquisition and brand awareness in target markets.",
-    color: "#00c950",
-    actions: [
-      {
-        title: "Targeted Campaigns",
-        description: "Creating marketing campaigns designed to reach and convert customers in new market segments."
-      },
-      {
-        title: "Sales Enablement",
-        description: "Equipping sales teams with tools, training, and resources to effectively serve new markets."
-      }
-    ]
-  }
+  // {
+  //   id: "channels-obtainable",
+  //   name: "Channel Teams",
+  //   subtitle: "Market expansion & penetration",
+  //   icon: <Briefcase className="w-6 h-6 text-white" />,
+  //   description: "Identifying and pursuing new customer segments and geographic markets.",
+  //   color: "#00c950",
+  //   actions: [
+  //     {
+  //       title: "Market Analysis",
+  //       description: "Conducting research to identify underserved markets and customer segments with high growth potential."
+  //     },
+  //     {
+  //       title: "Channel Strategy",
+  //       description: "Developing targeted strategies for each channel to maximize market penetration and customer acquisition."
+  //     }
+  //   ]
+  // },
+  // {
+  //   id: "catalog-obtainable",
+  //   name: "Catalog & Product",
+  //   subtitle: "Product expansion & assortment",
+  //   icon: <Package className="w-6 h-6 text-white" />,
+  //   description: "Expanding product offerings to serve new markets and customer needs.",
+  //   color: "#00c950",
+  //   actions: [
+  //     {
+  //       title: "Assortment Expansion",
+  //       description: "Adding new product categories and brands that appeal to target customer segments."
+  //     },
+  //     {
+  //       title: "Market-Specific SKUs",
+  //       description: "Curating product selections tailored to regional preferences and market demands."
+  //     }
+  //   ]
+  // },
+  // {
+  //   id: "marketing-obtainable",
+  //   name: "Marketing & Sales",
+  //   subtitle: "Customer acquisition & growth",
+  //   icon: <Cpu className="w-6 h-6 text-white" />,
+  //   description: "Driving customer acquisition and brand awareness in target markets.",
+  //   color: "#00c950",
+  //   actions: [
+  //     {
+  //       title: "Targeted Campaigns",
+  //       description: "Creating marketing campaigns designed to reach and convert customers in new market segments."
+  //     },
+  //     {
+  //       title: "Sales Enablement",
+  //       description: "Equipping sales teams with tools, training, and resources to effectively serve new markets."
+  //     }
+  //   ]
+  // }
 ];
+

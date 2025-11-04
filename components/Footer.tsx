@@ -79,14 +79,14 @@ export function Footer({ onNavigate }: FooterProps) {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/70 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+          <p className="text-white/70 font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[14px] leading-[20px]" style={{ fontVariationSettings: "'opsz' 9" }}>
             © 2025 Clark Associates. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-white/70 hover:text-white transition-colors font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+            <a href="#" className="text-white/70 hover:text-white transition-colors font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[14px] leading-[20px]" style={{ fontVariationSettings: "'opsz' 9" }}>
               Privacy Policy
             </a>
-            <a href="#" className="text-white/70 hover:text-white transition-colors font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+            <a href="#" className="text-white/70 hover:text-white transition-colors font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[14px] leading-[20px]" style={{ fontVariationSettings: "'opsz' 9" }}>
               Terms of Service
             </a>
           </div>

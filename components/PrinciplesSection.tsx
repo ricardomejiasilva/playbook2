@@ -1,6 +1,6 @@
 import {
   Target,
-  Heart,
+  Users,
   TrendingUp,
   ArrowRight,
 } from "lucide-react";
@@ -23,7 +23,7 @@ const principleCategories = [
     ],
   },
   {
-    icon: Heart,
+    icon: Users,
     title: "Do the Right Thing",
     sectionId: "do-the-right-thing",
     principles: [
@@ -60,11 +60,11 @@ export function PrinciplesSection({
             >
               What Guides Us
             </p>
-            <h2 className="mb-4 font-['DM_Serif_Display:Regular',sans-serif] not-italic text-[48px] leading-[48px] text-slate-800">
+            <h2 className="mb-4 font-['DM_Serif_Display:Regular'] not-italic text-[48px] leading-[48px] text-slate-800">
               Foundational Principles
             </h2>
             <p
-              className="text-[#5b5b5c] font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[18px] leading-[28px]"
+              className="text-[#5b5b5c] font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[18px] leading-[28px]"
               style={{ fontVariationSettings: "'opsz' 9" }}
             >
               12 foundational principles organized into three
@@ -99,7 +99,7 @@ export function PrinciplesSection({
                     strokeWidth={2}
                   />
                 </div>
-                <h3 className="mb-8 font-['DM_Serif_Display:Regular',sans-serif] not-italic text-[32px] leading-[32px] text-slate-800">
+                <h3 className="mb-8 font-['DM_Serif_Display:Regular'] not-italic text-[32px] leading-[32px] text-slate-800">
                   {category.title}
                 </h3>
               </div>

@@ -84,7 +84,7 @@ export default function WebstaurantStorePage({ onNavigate }: WebstaurantStorePag
   const navInfo = getNavigationInfo("webstaurant-store");
   
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white overflow-hidden">
       <Header onNavigate={onNavigate} currentPage="webstaurant-store" />
       <Breadcrumb items={navInfo.breadcrumb} onNavigate={onNavigate} />
       

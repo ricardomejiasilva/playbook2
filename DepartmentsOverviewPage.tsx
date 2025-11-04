@@ -708,59 +708,53 @@ function DepartmentCard({
     return (
         <div
             onClick={() => onNavigate(department.page)}
-            className="bg-white h-[244px] rounded-[14px] border-2 border-[rgba(0,0,0,0.1)] p-[2px] hover:border-[rgba(0,113,97,0.3)] transition-colors cursor-pointer group"
+            className="bg-white w-full min-h-[220px] sm:min-h-[244px] rounded-[14px] border-2 border-[rgba(0,0,0,0.1)] hover:border-[rgba(0,113,97,0.3)] transition-colors cursor-pointer group flex flex-col p-5 sm:p-6"
         >
-            <div className="relative h-full">
-                {/* Icon */}
-                <div className="absolute left-[24px] top-[24px]">
-                    <DepartmentIcon
-                        icon={department.icon}
-                        color={department.iconColor}
-                    />
-                </div>
+            {/* Icon */}
+            <div className="mb-6 sm:mb-[46px]">
+                <DepartmentIcon
+                    icon={department.icon}
+                    color={department.iconColor}
+                />
+            </div>
 
-                {/* Title */}
-                <div className="absolute left-[24px] top-[94px] right-[24px]">
-                    <h3
-                        className="font-['DM_Sans:Bold',sans-serif] leading-[24px] text-[24px] text-slate-800"
-                        style={{ fontVariationSettings: "'opsz' 14" }}
-                    >
-                        {department.title}
-                    </h3>
-                </div>
+            {/* Title */}
+            <h3
+                className="font-['DM_Sans:Bold',sans-serif] leading-[22px] sm:leading-[24px] text-[18px] sm:text-[20px] lg:text-[24px] text-slate-800 mb-2 sm:mb-[6px]"
+                style={{ fontVariationSettings: "'opsz' 14" }}
+            >
+                {department.title}
+            </h3>
 
-                {/* Description */}
-                <div className="absolute left-[24px] top-[124px] right-[24px]">
-                    <p
-                        className="font-['DM_Sans:9pt_Regular',sans-serif] leading-[24px] text-[16px] text-[#5b5b5c]"
-                        style={{ fontVariationSettings: "'opsz' 9" }}
-                    >
-                        {department.description}
-                    </p>
-                </div>
+            {/* Description */}
+            <p
+                className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin leading-[20px] sm:leading-[24px] text-[14px] sm:text-[16px] text-[#5b5b5c] mb-auto"
+                style={{ fontVariationSettings: "'opsz' 9" }}
+            >
+                {department.description}
+            </p>
 
-                {/* Link */}
-                <div className="absolute left-[26px] bottom-[22px] flex gap-[8px] items-center">
-                    <span
-                        className="font-['DM_Sans:9pt_Regular',sans-serif] leading-[20px] text-[14px] text-[#2e5794] group-hover:underline"
-                        style={{ fontVariationSettings: "'opsz' 9" }}
+            {/* Link */}
+            <div className="flex gap-[8px] items-center mt-4">
+                <span
+                    className="font-['DM_Sans:9pt_Regular',sans-serif] leading-[20px] text-[14px] text-[#2e5794] group-hover:underline"
+                    style={{ fontVariationSettings: "'opsz' 9" }}
+                >
+                    View Forecast
+                </span>
+                <div className="size-[16px]">
+                    <svg
+                        className="block size-full"
+                        fill="none"
+                        viewBox="0 0 12 12"
                     >
-                        View Forecast
-                    </span>
-                    <div className="size-[16px]">
-                        <svg
-                            className="block size-full"
-                            fill="none"
-                            viewBox="0 0 12 12"
-                        >
-                            <path
-                                clipRule="evenodd"
-                                d={svgPaths.p9892c80}
-                                fill="#5B5B5C"
-                                fillRule="evenodd"
-                            />
-                        </svg>
-                    </div>
+                        <path
+                            clipRule="evenodd"
+                            d={svgPaths.p9892c80}
+                            fill="#5B5B5C"
+                            fillRule="evenodd"
+                        />
+                    </svg>
                 </div>
             </div>
         </div>
@@ -797,12 +791,12 @@ export default function DepartmentsOverviewPage({
             />
             <Breadcrumb items={navInfo.breadcrumb} onNavigate={onNavigate} />
 
-            <main className="flex-1 pt-[45px]">
-                <div className="max-w-[1280px] mx-auto px-6 py-12 md:py-16 mt-[73px] mr-[382px] mb-[0px] ml-[382px]">
+            <main className="flex-1 pt-[110px]">
+                <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 py-12 sm:py-16">
                     {/* Hero Section */}
-                    <div className="mb-12">
+                    <div className="mb-12 sm:mb-16">
                         {/* Badge */}
-                        <div className="mb-10">
+                        <div className="mb-4 sm:mb-6">
                             <div className="inline-flex bg-[#007161] rounded-[8px] px-[9px] py-[3px]">
                                 <p
                                     className="font-['DM_Sans:Medium',sans-serif] text-[12px] leading-[16px] text-white"
@@ -816,13 +810,13 @@ export default function DepartmentsOverviewPage({
                         </div>
 
                         {/* Heading */}
-                        <h1 className="font-['DM_Serif_Display:Regular',sans-serif] text-[48px] leading-[48px] text-slate-800 mb-6">
+                        <h1 className="font-['DM_Serif_Display:Regular'] text-[32px] sm:text-[40px] lg:text-[48px] leading-[36px] sm:leading-[44px] lg:leading-[48px] text-slate-800 mb-4 sm:mb-6">
                             Department Forecasts
                         </h1>
 
                         {/* Description */}
                         <p
-                            className="font-['DM_Sans:9pt_Regular',sans-serif] text-[20px] leading-[28px] text-[#5b5b5c] max-w-[768px] mb-8"
+                            className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[16px] sm:text-[18px] lg:text-[20px] leading-[26px] sm:leading-[30px] lg:leading-[32px] text-[#5b5b5c] max-w-[768px] mb-6 sm:mb-8"
                             style={{ fontVariationSettings: "'opsz' 9" }}
                         >
                             Centralized knowledge repositories for each
@@ -831,7 +825,7 @@ export default function DepartmentsOverviewPage({
                         </p>
 
                         {/* Search */}
-                        <div className="relative max-w-[448px]">
+                        <div className="relative w-full sm:max-w-[448px]">
                             <div className="absolute left-[12px] top-[10px] size-[16px] pointer-events-none">
                                 <Search
                                     className="size-full text-[#5b5b5c]"
@@ -850,16 +844,16 @@ export default function DepartmentsOverviewPage({
                     </div>
 
                     {/* Department Categories */}
-                    <div className="flex flex-col gap-[48px]">
+                    <div className="flex flex-col gap-8 sm:gap-12 lg:gap-[56px] w-full">
                         {filteredData.map((category) => (
                             <div key={category.category}>
                                 {/* Category Heading */}
-                                <h2 className="font-['DM_Serif_Display:Regular',sans-serif] text-[32px] leading-[32px] text-slate-800 mb-6">
+                                <h2 className="font-['DM_Serif_Display:Regular'] text-[24px] sm:text-[28px] lg:text-[32px] leading-[28px] sm:leading-[32px] text-slate-800 mb-6 sm:mb-8">
                                     {category.category}
                                 </h2>
 
                                 {/* Department Cards Grid */}
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                                     {category.departments.map((department) => (
                                         <DepartmentCard
                                             key={department.id}
@@ -887,13 +881,13 @@ export default function DepartmentsOverviewPage({
                     </div>
 
                     {/* CTA Section */}
-                    <div className="mt-12">
-                        <div className="bg-white rounded-[10px] border-2 border-[rgba(0,113,97,0.2)] p-8 md:p-12 text-center">
-                            <h3 className="font-['DM_Serif_Display:Regular',sans-serif] text-[32px] leading-[32px] text-slate-800 mb-4">
+                    <div className="mt-12 sm:mt-16">
+                        <div className="bg-white rounded-[10px] border-2 border-[rgba(0,113,97,0.2)] p-6 sm:p-10 lg:p-12 text-center">
+                            <h3 className="font-['DM_Serif_Display:Regular'] text-[24px] sm:text-[28px] lg:text-[32px] leading-[28px] sm:leading-[32px] text-slate-800 mb-3 sm:mb-4">
                                 Need to Add or Update Documentation?
                             </h3>
                             <p
-                                className="font-['DM_Sans:9pt_Regular',sans-serif] text-[16px] leading-[24px] text-[#5b5b5c] max-w-[659px] mx-auto"
+                                className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-[#5b5b5c] max-w-[659px] mx-auto"
                                 style={{ fontVariationSettings: "'opsz' 9" }}
                             >
                                 Each department's knowledge base is maintained

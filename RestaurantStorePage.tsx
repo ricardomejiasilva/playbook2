@@ -125,7 +125,7 @@ export default function RestaurantStorePage({
     const navInfo = getNavigationInfo('the-restaurant-store');
 
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-white overflow-hidden">
             <Header
                 onNavigate={onNavigate}
                 currentPage="the-restaurant-store"

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { ClarkLogo } from "./ClarkLogo";
 import { PageType, mainNavigation } from "../types/navigation";
@@ -11,23 +11,26 @@ interface HeaderProps {
 
 export function Header({ onNavigate, currentPage = "home" }: HeaderProps) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpenDropdown, setMobileOpenDropdown] = useState<string | null>(null);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(10,22,40,0.9)] backdrop-blur-sm border-b border-white/10">
-      <div className="max-w-[1280px] mx-auto px-8 py-4 flex items-center justify-between">
-        <button 
+      <div className="max-w-[1280px] mx-auto px-3 xs:px-4 sm:px-6 lg:px-8 py-2.5 xs:py-3 sm:py-4 flex items-center justify-between">
+        <button
           onClick={() => onNavigate?.("home")}
-          className="flex items-center gap-3 hover:opacity-80 transition-all duration-200 hover:scale-[1.02]"
+          className="flex items-center gap-1.5 xs:gap-2 sm:gap-3 hover:opacity-80 transition-all duration-200 hover:scale-[1.02] z-50"
         >
           <ClarkLogo className="text-white" />
-          <div className="h-6 border-l border-white/20 pl-3">
-            <span className="text-white font-['DM_Sans:Medium',sans-serif] font-medium text-[14px] leading-[20px]" style={{ fontVariationSettings: "'opsz' 14" }}>Playbook</span>
+          <div className="h-4 xs:h-5 sm:h-6 border-l border-white/20 pl-1.5 xs:pl-2 sm:pl-3">
+            <span className="text-white font-['DM_Sans:Medium',sans-serif] font-medium text-[11px] xs:text-[12px] sm:text-[14px] leading-[16px] xs:leading-[18px] sm:leading-[20px]" style={{ fontVariationSettings: "'opsz' 14" }}>Playbook</span>
           </div>
         </button>
 
-        <nav className="flex items-center gap-1">
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-1">
           {mainNavigation.map((item) => {
-            const isActive = currentPage === item.page || 
+            const isActive = currentPage === item.page ||
               item.children?.some(child => child.page === currentPage);
             
             return (
@@ -39,9 +42,9 @@ export function Header({ onNavigate, currentPage = "home" }: HeaderProps) {
               >
                 <button
                   onClick={() => onNavigate?.(item.page)}
-                  className={`px-4 py-2 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px] flex items-center gap-1 relative group ${
-                    isActive 
-                      ? 'text-white bg-white/10' 
+                  className={`px-3 xl:px-4 py-2 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[13px] xl:text-[14px] leading-[20px] flex items-center gap-1 relative group ${
+                    isActive
+                      ? 'text-white bg-white/10'
                       : 'text-white/90 hover:text-white hover:bg-white/10'
                   }`}
                   style={{ fontVariationSettings: "'opsz' 9" }}
@@ -118,7 +121,105 @@ export function Header({ onNavigate, currentPage = "home" }: HeaderProps) {
             );
           })}
         </nav>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="lg:hidden p-1.5 xs:p-2 text-white hover:bg-white/10 rounded-lg transition-colors z-50"
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5 xs:w-6 xs:h-6" /> : <Menu className="w-5 h-5 xs:w-6 xs:h-6" />}
+        </button>
       </div>
+
+      {/* Mobile Navigation */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="lg:hidden bg-[rgba(10,22,40,0.98)] backdrop-blur-sm border-t border-white/10 overflow-hidden"
+          >
+            <nav className="max-w-[1280px] mx-auto px-3 xs:px-4 sm:px-6 py-3 xs:py-4 space-y-1 max-h-[calc(100vh-60px)] xs:max-h-[calc(100vh-70px)] sm:max-h-[calc(100vh-80px)] overflow-y-auto">
+              {mainNavigation.map((item) => {
+                const isActive = currentPage === item.page ||
+                  item.children?.some(child => child.page === currentPage);
+
+                return (
+                  <div key={item.label} className="space-y-1">
+                    <button
+                      onClick={() => {
+                        if (item.children && item.children.length > 0) {
+                          setMobileOpenDropdown(mobileOpenDropdown === item.label ? null : item.label);
+                        } else {
+                          onNavigate?.(item.page);
+                          setMobileMenuOpen(false);
+                        }
+                      }}
+                      className={`w-full px-3 xs:px-4 py-2.5 xs:py-3 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[13px] xs:text-[14px] leading-[18px] xs:leading-[20px] flex items-center justify-between ${
+                        isActive
+                          ? 'text-white bg-white/10'
+                          : 'text-white/90 hover:text-white hover:bg-white/10'
+                      }`}
+                      style={{ fontVariationSettings: "'opsz' 9" }}
+                    >
+                      <span>{item.label}</span>
+                      {item.children && item.children.length > 0 && (
+                        <motion.div
+                          animate={{ rotate: mobileOpenDropdown === item.label ? 180 : 0 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <ChevronDown className="w-3.5 h-3.5 xs:w-4 xs:h-4" />
+                        </motion.div>
+                      )}
+                    </button>
+
+                    {/* Mobile Dropdown */}
+                    <AnimatePresence>
+                      {item.children && item.children.length > 0 && mobileOpenDropdown === item.label && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="pl-2 xs:pl-3 sm:pl-4 space-y-1 overflow-hidden"
+                        >
+                          {item.children.map((child) => {
+                            const isChildActive = currentPage === child.page;
+                            return (
+                              <button
+                                key={child.label}
+                                onClick={() => {
+                                  onNavigate?.(child.page);
+                                  setMobileMenuOpen(false);
+                                  setMobileOpenDropdown(null);
+                                }}
+                                className={`w-full text-left px-3 xs:px-4 py-2 xs:py-2.5 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[12px] xs:text-[13px] sm:text-[14px] leading-[18px] xs:leading-[19px] sm:leading-[20px] flex items-center gap-2 ${
+                                  isChildActive
+                                    ? 'text-white bg-[#007161]/20'
+                                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                                }`}
+                                style={{ fontVariationSettings: "'opsz' 9" }}
+                              >
+                                {isChildActive && (
+                                  <div className="w-1 h-1 rounded-full bg-[#007161]" />
+                                )}
+                                <span>{child.label}</span>
+                              </button>
+                            );
+                          })}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

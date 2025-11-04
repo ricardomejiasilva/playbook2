@@ -2,27 +2,27 @@ import { Check } from "lucide-react";
 
 export function ChannelComparisonTable() {
   return (
-    <section className="bg-white py-20">
-      <div className="max-w-[1280px] mx-auto px-8">
+    <section className="bg-white py-12 xs:py-16 sm:py-20 overflow-hidden w-full">
+      <div className="max-w-[1280px] mx-auto px-4 xs:px-6 sm:px-8 w-full">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="inline-block mb-2">
-            <div className="bg-[#007161] rounded-lg px-[9px] py-[3px]">
-              <p className="font-['DM_Sans:Medium',sans-serif] font-medium text-[12px] leading-[16px] text-white text-center" style={{ fontVariationSettings: "'opsz' 14" }}>
+        <div className="text-center mb-8 xs:mb-10 sm:mb-12">
+          <div className="inline-block mb-1.5 xs:mb-2">
+            <div className="bg-[#007161] rounded-lg px-[8px] xs:px-[9px] py-[2px] xs:py-[3px]">
+              <p className="font-['DM_Sans:Medium',sans-serif] font-medium text-[11px] xs:text-[12px] leading-[14px] xs:leading-[16px] text-white text-center" style={{ fontVariationSettings: "'opsz' 14" }}>
                 Detailed Comparison
               </p>
             </div>
           </div>
-          <h2 className="font-['DM_Serif_Display:Regular',sans-serif] not-italic text-[48px] leading-[48px] text-slate-800 mb-4">
+          <h2 className="font-['DM_Serif_Display:Regular'] not-italic text-[28px] xs:text-[32px] sm:text-[38px] md:text-[48px] leading-tight text-slate-800 mb-3 xs:mb-4">
             Channel Features & Services
           </h2>
-          <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[20px] leading-[28px] text-[#5b5b5c] max-w-[746px] mx-auto" style={{ fontVariationSettings: "'opsz' 9" }}>
+          <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[15px] xs:text-[16px] sm:text-[18px] md:text-[20px] leading-[24px] xs:leading-[26px] sm:leading-[28px] text-[#5b5b5c] max-w-[746px] mx-auto px-4" style={{ fontVariationSettings: "'opsz' 9" }}>
             Compare the features, services, and benefits across all our sales channels to find the best fit for your business.
           </p>
         </div>
 
         {/* Table */}
-        <div className="border-2 border-[rgba(0,0,0,0.1)] rounded-2xl overflow-hidden">
+        <div className="border border-[rgba(0,0,0,0.1)] sm:border-2 rounded-xl sm:rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               {/* Header Row 1 */}
