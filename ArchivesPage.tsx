@@ -422,47 +422,41 @@ function ArchiveIcon({ icon, color }: { icon: string; color: string }) {
 
 function ArchiveCardComponent({ card }: { card: ArchiveCard }) {
     return (
-        <div className="bg-white rounded-[14px] border-2 border-[rgba(0,0,0,0.1)] p-[2px] hover:border-[rgba(0,113,97,0.3)] transition-colors">
-            <div className="relative h-[236px]">
-                {/* Icon */}
-                <div className="absolute left-[24px] top-[24px]">
-                    <ArchiveIcon icon={card.icon} color={card.iconColor} />
-                </div>
-
-                {/* Title */}
-                <div className="absolute left-[24px] top-[90px] right-[24px]">
-                    <h3
-                        className="font-['DM_Sans:Bold',sans-serif] leading-[20px] text-[16px] text-slate-800"
-                        style={{ fontVariationSettings: "'opsz' 14" }}
-                    >
-                        {card.title}
-                    </h3>
-                </div>
-
-                {/* Description */}
-                <div className="absolute left-[24px] top-[116px] right-[24px]">
-                    <p
-                        className="font-['DM_Sans:9pt_Regular',sans-serif] leading-[24px] text-[16px] text-[#5b5b5c]"
-                        style={{ fontVariationSettings: "'opsz' 9" }}
-                    >
-                        {card.description}
-                    </p>
-                </div>
-
-                {/* Download Button */}
-                <button className="absolute left-[26px] bottom-[26px] h-[32px] flex items-center gap-[8px] px-[12px] bg-white rounded-[8px] border border-[rgba(0,0,0,0.1)] hover:border-[rgba(0,113,97,0.3)] transition-colors">
-                    <Download
-                        className="size-[16px] text-slate-800"
-                        strokeWidth={1.33}
-                    />
-                    <span
-                        className="font-['DM_Sans:Medium',sans-serif] leading-[20px] text-[14px] text-slate-800"
-                        style={{ fontVariationSettings: "'opsz' 14" }}
-                    >
-                        Download PDF
-                    </span>
-                </button>
+        <div className="bg-white rounded-[14px] border-2 border-[rgba(0,0,0,0.1)] hover:border-[rgba(0,113,97,0.3)] transition-colors min-h-[220px] sm:min-h-[236px] flex flex-col p-5 sm:p-6">
+            {/* Icon */}
+            <div className="mb-4 sm:mb-[18px]">
+                <ArchiveIcon icon={card.icon} color={card.iconColor} />
             </div>
+
+            {/* Title */}
+            <h3
+                className="font-['DM_Sans:Bold',sans-serif] font-bold leading-[18px] sm:leading-[20px] text-[14px] sm:text-[16px] text-slate-800 mb-1 sm:mb-[6px]"
+                style={{ fontVariationSettings: "'opsz' 14" }}
+            >
+                {card.title}
+            </h3>
+
+            {/* Description */}
+            <p
+                className="font-['DM_Sans:9pt_Regular',sans-serif] leading-[20px] sm:leading-[24px] text-[14px] sm:text-[16px] text-[#5b5b5c] mb-auto"
+                style={{ fontVariationSettings: "'opsz' 9" }}
+            >
+                {card.description}
+            </p>
+
+            {/* Download Button */}
+            <button className="h-[32px] flex items-center gap-2 px-3 bg-white rounded-[8px] border border-[rgba(0,0,0,0.1)] hover:border-[rgba(0,113,97,0.3)] transition-colors mt-3 sm:mt-4 self-start">
+                <Download
+                    className="size-4 text-slate-800"
+                    strokeWidth={1.33}
+                />
+                <span
+                    className="font-['DM_Sans:Medium',sans-serif] leading-[20px] text-[13px] sm:text-[14px] text-slate-800"
+                    style={{ fontVariationSettings: "'opsz' 14" }}
+                >
+                    Download PDF
+                </span>
+            </button>
         </div>
     );
 }
@@ -481,21 +475,21 @@ function YearSection({
             {/* Header Button */}
             <button
                 onClick={onToggle}
-                className="w-full px-[24px] py-[24px] flex items-center justify-between hover:bg-slate-50 transition-colors rounded-[10px]"
+                className="w-full px-4 sm:px-6 py-5 sm:py-6 flex items-center justify-between hover:bg-slate-50 transition-colors rounded-[10px]"
             >
-                <div className="flex flex-col items-start gap-[4px]">
-                    <h2 className="font-['DM_Serif_Display:Regular',sans-serif] text-[32px] leading-[32px] text-slate-800">
+                <div className="flex flex-col items-start gap-1 sm:gap-[4px]">
+                    <h2 className="font-['DM_Serif_Display:Regular'] text-[24px] sm:text-[28px] lg:text-[32px] leading-[28px] sm:leading-[32px] text-slate-800">
                         {yearData.year} Annual Updates
                     </h2>
                     <p
-                        className="font-['DM_Sans:9pt_Regular',sans-serif] text-[16px] leading-[24px] text-[#5b5b5c]"
+                        className="font-['DM_Sans:9pt_Regular',sans-serif]  text-[14px] sm:text-[16px] leading-[20px] sm:leading-[24px] text-[#5b5b5c]"
                         style={{ fontVariationSettings: "'opsz' 9" }}
                     >
                         {yearData.description}
                     </p>
                 </div>
                 <ChevronDown
-                    className={`size-[24px] text-[#5b5b5c] transition-transform ${
+                    className={`size-5 sm:size-6 text-[#5b5b5c] transition-transform shrink-0 ${
                         isExpanded ? 'rotate-180' : ''
                     }`}
                     strokeWidth={2}
@@ -504,13 +498,13 @@ function YearSection({
 
             {/* Expandable Content */}
             {isExpanded && yearData.categories.length > 0 && (
-                <div className="border-t border-[rgba(0,0,0,0.1)] px-[24px] py-[24px]">
-                    <div className="flex flex-col gap-[24px]">
-                        {yearData.categories.map((category) => (
+                <div className="border-t border-[rgba(0,0,0,0.1)] px-3 sm:px-6 py-6">
+                    <div className="flex flex-col gap-6 sm:gap-8">
+                        {yearData.categories.map((category, idx) => (
                             <div key={category.category}>
                                 {/* Category Title */}
                                 <h3
-                                    className="font-['DM_Sans:Bold',sans-serif] text-[24px] leading-[28.8px] text-[#5b5b5c] mb-[16px]"
+                                    className="font-['DM_Sans:Bold',sans-serif] text-[16px] sm:text-[18px] lg:text-[20px] leading-[20px] sm:leading-[24px] text-[#5b5b5c] mb-4"
                                     style={{
                                         fontVariationSettings: "'opsz' 14",
                                     }}
@@ -519,7 +513,7 @@ function YearSection({
                                 </h3>
 
                                 {/* Cards Grid */}
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[16px]">
+                                <div className={`grid grid-cols-1 ${idx === 0 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3'} gap-4`}>
                                     {category.cards.map((card) => (
                                         <ArchiveCardComponent
                                             key={card.id}
@@ -549,12 +543,12 @@ export default function ArchivesPage({ onNavigate }: ArchivesPageProps) {
             <Header onNavigate={onNavigate} currentPage="archives" />
             <Breadcrumb items={navInfo.breadcrumb} onNavigate={onNavigate} />
 
-            <main className="flex-1 pt-[45px]">
-                <div className="max-w-[1280px] mx-auto px-6 py-12 md:py-16 mt-[73px] mr-[382px] mb-[0px] ml-[382px]">
+            <main className="flex-1 pt-[110px]">
+                <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 py-12 sm:py-16">
                     {/* Hero Section */}
-                    <div className="mb-12">
+                    <div className="mb-12 sm:mb-16">
                         {/* Badge */}
-                        <div className="mb-10">
+                        <div className="mb-4 sm:mb-6">
                             <div className="inline-flex bg-[#007161] rounded-[8px] px-[9px] py-[3px]">
                                 <p
                                     className="font-['DM_Sans:Medium',sans-serif] text-[12px] leading-[16px] text-white"
@@ -568,13 +562,13 @@ export default function ArchivesPage({ onNavigate }: ArchivesPageProps) {
                         </div>
 
                         {/* Heading */}
-                        <h1 className="font-['DM_Serif_Display:Regular',sans-serif] text-[48px] leading-[48px] text-slate-800 mb-6">
+                        <h1 className="font-['DM_Serif_Display:Regular'] text-[32px] sm:text-[40px] lg:text-[48px] leading-[36px] sm:leading-[44px] lg:leading-[48px] text-slate-800 mb-4 sm:mb-6">
                             Archives
                         </h1>
 
                         {/* Description */}
                         <p
-                            className="font-['DM_Sans:9pt_Regular',sans-serif] text-[20px] leading-[28px] text-[#5b5b5c] max-w-[768px]"
+                            className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[16px] sm:text-[18px] lg:text-[20px] leading-[26px] sm:leading-[30px] lg:leading-[32px] text-[#5b5b5c] max-w-[726px]"
                             style={{ fontVariationSettings: "'opsz' 9" }}
                         >
                             View previous Annual Updates from our distribution
@@ -583,7 +577,7 @@ export default function ArchivesPage({ onNavigate }: ArchivesPageProps) {
                     </div>
 
                     {/* Year Sections */}
-                    <div className="flex flex-col gap-[32px] mb-12">
+                    <div className="flex flex-col gap-6 sm:gap-8 mb-12 sm:mb-16">
                         {archivesData.map((yearData) => (
                             <YearSection
                                 key={yearData.year}
@@ -595,12 +589,12 @@ export default function ArchivesPage({ onNavigate }: ArchivesPageProps) {
                     </div>
 
                     {/* CTA Section */}
-                    <div className="bg-white rounded-[10px] border-2 border-[rgba(0,113,97,0.2)] p-8 md:p-12 text-center">
-                        <h3 className="font-['DM_Serif_Display:Regular',sans-serif] text-[32px] leading-[32px] text-slate-800 mb-4">
+                    <div className="bg-white rounded-[10px] border-2 border-[rgba(0,113,97,0.2)] p-6 sm:p-10 lg:p-12 text-center">
+                        <h3 className="font-['DM_Serif_Display:Regular'] font-normal text-[24px] sm:text-[28px] lg:text-[32px] leading-[28px] sm:leading-[32px] text-slate-800 mb-3 sm:mb-4">
                             Looking for Older Archives?
                         </h3>
                         <p
-                            className="font-['DM_Sans:9pt_Regular',sans-serif] text-[16px] leading-[26px] text-[#5b5b5c] max-w-[768px] mx-auto"
+                            className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-[#5b5b5c] max-w-[768px] mx-auto"
                             style={{ fontVariationSettings: "'opsz' 9" }}
                         >
                             If you need access to annual updates from before

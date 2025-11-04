@@ -25,7 +25,7 @@ export default function ElevateCustomerExperiencePage({
 
             <main className="pt-[110px]">
                 {/* Content Container - matching site structure */}
-                <div className="max-w-[1280px] mx-auto px-8 py-16">
+                <div className="py-16">
                     <CustomerExperienceContent />
                 </div>
             </main>

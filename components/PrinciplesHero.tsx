@@ -13,12 +13,12 @@ export function PrinciplesHero() {
           </div>
 
           {/* Heading */}
-          <h1 className="mb-8 font-['DM_Serif_Display:Regular',sans-serif] not-italic text-[56px] leading-[56px] text-white">
+          <h1 className="mb-8 font-['DM_Serif_Display:Regular'] not-italic text-[56px] leading-[56px] text-white">
             Foundational Principles
           </h1>
 
           {/* Paragraph */}
-          <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[20px] leading-[28px] text-[rgba(255,255,255,0.9)]" style={{ fontVariationSettings: "'opsz' 9" }}>
+          <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[20px] leading-[28px] text-[rgba(255,255,255,0.9)]" style={{ fontVariationSettings: "'opsz' 9" }}>
             12 foundational principles organized into three categories that define our culture at Clark Associates. They guide our decisions, shape our interactions, and define who we are as an organization.
           </p>
         </div>

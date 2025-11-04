@@ -3,10 +3,10 @@ import { costToServeDepartments } from "./InitiativeDepartments";
 
 export function LoweringCostContent() {
   return (
-    <div className="w-[1280px] mx-auto">
+    <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header Section */}
       <div className="mb-12">
-        <div className="flex items-center gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-4 mb-6">
           {/* Icon */}
           <div className="bg-[#2b7fff] relative rounded-[10px] shrink-0 size-[64px] flex items-center justify-center">
             <svg className="block size-8" fill="none" viewBox="0 0 32 32" stroke="white" strokeWidth="2.66667" strokeLinecap="round" strokeLinejoin="round">
@@ -20,7 +20,7 @@ export function LoweringCostContent() {
             <p className="font-['DM_Sans:Medium',sans-serif] font-medium text-[#007161] text-[14px] tracking-[0.98px] uppercase mb-2" style={{ fontVariationSettings: "'opsz' 14" }}>
               2026 Core Initiative
             </p>
-            <h1 className="font-['DM_Serif_Display:Regular',sans-serif] leading-[48px] text-[48px] text-slate-800">
+            <h1 className="font-['DM_Serif_Display:Regular'] leading-[48px] text-[48px] text-slate-800">
               Lowering Our Cost to Serve
             </h1>
           </div>
@@ -32,10 +32,10 @@ export function LoweringCostContent() {
         <h2 className="font-['DM_Sans:Bold',sans-serif] font-bold leading-[24px] text-[24px] text-slate-800 mb-4" style={{ fontVariationSettings: "'opsz' 14" }}>
           What is This Initiative?
         </h2>
-        <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[26px] text-[#5b5b5c] text-[16px] mb-4" style={{ fontVariationSettings: "'opsz' 9" }}>
+        <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin leading-[26px] text-[#5b5b5c] text-[16px] mb-4" style={{ fontVariationSettings: "'opsz' 9" }}>
           Our Cost to Serve initiative focuses on systematically reducing operational expenses while maintaining or improving service quality. By optimizing distribution, leveraging technology, and implementing disciplined spend control, we create sustainable competitive advantages and free up resources for strategic investments.
         </p>
-        <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[26px] text-[#5b5b5c] text-[16px] mb-4" style={{ fontVariationSettings: "'opsz' 9" }}>
+        <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin leading-[26px] text-[#5b5b5c] text-[16px] mb-4" style={{ fontVariationSettings: "'opsz' 9" }}>
           This initiative is critical to our long-term success because it allows us to remain price-competitive, invest more in innovation and employee development, and weather economic challenges while continuing to grow.
         </p>
         
@@ -61,10 +61,10 @@ export function LoweringCostContent() {
 
       {/* Key Focus Areas */}
       <div className="mb-12">
-        <h2 className="font-['DM_Serif_Display:Regular',sans-serif] leading-[32px] text-[32px] text-slate-800 mb-6">
+        <h2 className="font-['DM_Serif_Display:Regular'] leading-[32px] text-[32px] text-slate-800 mb-6">
           Key Focus Areas
         </h2>
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Distribution & SKU Optimization */}
           <div className="bg-white rounded-[14px] p-6" style={{ border: "2px solid rgba(0,0,0,0.1)" }}>
             <div className="bg-[#2b7fff] rounded-[10px] size-[48px] flex items-center justify-center mb-6">
@@ -78,7 +78,7 @@ export function LoweringCostContent() {
             <h3 className="font-['DM_Sans:Bold',sans-serif] font-bold leading-[24px] text-[24px] text-slate-800 mb-4" style={{ fontVariationSettings: "'opsz' 14" }}>
               Distribution & SKU Optimization
             </h3>
-            <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[24px] text-[#5b5b5c] text-[16px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+            <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin leading-[24px] text-[#5b5b5c] text-[16px]" style={{ fontVariationSettings: "'opsz' 9" }}>
               Optimize our distribution network and SKU management to reduce handling costs, improve inventory turns, and streamline sourcing strategies.
             </p>
           </div>
@@ -106,7 +106,7 @@ export function LoweringCostContent() {
             <h3 className="font-['DM_Sans:Bold',sans-serif] font-bold leading-[24px] text-[24px] text-slate-800 mb-4" style={{ fontVariationSettings: "'opsz' 14" }}>
               AI & Process Optimization
             </h3>
-            <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[24px] text-[#5b5b5c] text-[16px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+            <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin leading-[24px] text-[#5b5b5c] text-[16px]" style={{ fontVariationSettings: "'opsz' 9" }}>
               Leverage artificial intelligence and automation to streamline operations, reduce manual effort, and improve decision-making across the organization.
             </p>
           </div>
@@ -130,7 +130,7 @@ export function LoweringCostContent() {
             <h3 className="font-['DM_Sans:Bold',sans-serif] font-bold leading-[24px] text-[24px] text-slate-800 mb-4" style={{ fontVariationSettings: "'opsz' 14" }}>
               Spend Control
             </h3>
-            <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[24px] text-[#5b5b5c] text-[16px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+            <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin leading-[24px] text-[#5b5b5c] text-[16px]" style={{ fontVariationSettings: "'opsz' 9" }}>
               Implement rigorous cost management practices across all functions to ensure disciplined spending and maximize return on investment.
             </p>
           </div>
@@ -139,7 +139,7 @@ export function LoweringCostContent() {
 
       {/* Department Initiatives & Actions */}
       <div className="mb-12">
-        <h2 className="font-['DM_Serif_Display:Regular',sans-serif] leading-[32px] text-[32px] text-slate-800 mb-8">
+        <h2 className="font-['DM_Serif_Display:Regular'] leading-[32px] text-[32px] text-slate-800 mb-8">
           Department Initiatives & Actions
         </h2>
         <CollapsibleDepartments departments={costToServeDepartments} />

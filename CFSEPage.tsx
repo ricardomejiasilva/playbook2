@@ -90,7 +90,7 @@ export default function CFSEPage({ onNavigate }: CFSEPageProps) {
   const navInfo = getNavigationInfo("cfse-11400");
   
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white overflow-hidden">
       <Header onNavigate={onNavigate} currentPage="cfse-11400" />
       <Breadcrumb items={navInfo.breadcrumb} onNavigate={onNavigate} />
       

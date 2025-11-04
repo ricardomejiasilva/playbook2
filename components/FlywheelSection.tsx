@@ -1,13 +1,16 @@
 export function FlywheelSection() {
   return (
-    <section className="bg-white py-20">
+<section className="relative py-20 overflow-hidden bg-[#f2faf8]">
+  {/* <div className="pointer-events-none absolute left-[-150px] bottom-[-120px] h-[500px] w-[500px] bg-[#007161]/25 blur-[140px] rounded-full" /> */}
+
+
       <div className="max-w-[1280px] mx-auto px-8">
         <div className="text-center mb-16">
           <p className="text-[#007161] mb-4 font-['DM_Sans:Medium',sans-serif] font-medium text-[14px] tracking-[0.98px] uppercase" style={{ fontVariationSettings: "'opsz' 14" }}>
             Our Engine of Growth
           </p>
-          <h2 className="mb-6 font-['DM_Serif_Display:Regular',sans-serif] not-italic text-[48px] leading-[48px] text-slate-800">The Clark Flywheel</h2>
-          <p className="text-[#5b5b5c] max-w-[762px] mx-auto font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[18px] leading-[28px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+          <h2 className="mb-6 font-['DM_Serif_Display:Regular'] not-italic text-[48px] leading-[48px] text-slate-800">The Clark Flywheel</h2>
+          <p className="text-[#5b5b5c] max-w-[762px] mx-auto font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[18px] leading-[28px]" style={{ fontVariationSettings: "'opsz' 9" }}>
             Our flywheel represents the virtuous cycle that drives our success and creates lasting value for all stakeholders. Each element reinforces the others, building momentum that compounds over time.
           </p>
         </div>

@@ -15,109 +15,148 @@ interface ClarkNationalAccountsPageProps {
 export default function ClarkNationalAccountsPage({
     onNavigate,
 }: ClarkNationalAccountsPageProps) {
-    // CNA Logo - SVG paths missing from Figma export, using placeholder
+    // CNA Logo - Using actual logo image
     const logo = (
-        <div className="bg-[#007161] rounded-[8.15px] w-[98.5px] h-[98.5px] flex items-center justify-center p-[16.82px]">
-            <div className="w-full h-full bg-white/20 rounded-[4px]" />
+        <div className="flex items-center gap-3 xs:gap-3.5 sm:gap-4">
+            {/* CNA Logo Image */}
+            <img
+                src="/images/cna-logo.png"
+                alt="CNA Logo"
+                className="h-[60px] xs:h-[75px] sm:h-[90px] md:h-[100px] w-auto"
+            />
+
+            {/* Text beside logo */}
+            <div className="flex flex-col justify-center">
+                <span className="font-['DM_Sans',sans-serif] text-[18px] xs:text-[22px] sm:text-[25px] md:text-[28px] leading-[22px] xs:leading-[26px] sm:leading-[29px] md:leading-[32px] text-[#6b7280]">
+                    Clark
+                </span>
+                <span className="font-['DM_Sans',sans-serif] font-bold text-[18px] xs:text-[22px] sm:text-[25px] md:text-[28px] leading-[22px] xs:leading-[26px] sm:leading-[29px] md:leading-[32px] text-[#2b4557]">
+                    National
+                </span>
+                <span className="font-['DM_Sans',sans-serif] font-bold text-[18px] xs:text-[22px] sm:text-[25px] md:text-[28px] leading-[22px] xs:leading-[26px] sm:leading-[29px] md:leading-[32px] text-[#2b4557]">
+                    Accounts.
+                </span>
+            </div>
         </div>
     );
 
-    const sections = [
-        {
-            title: 'Our Niche',
-            paragraphs: [
-                'Clark National Accounts serves multi-location operators with complex supply chain needs across the country. We provide strategic support, customized programs, and dedicated service to the largest players in foodservice.',
-                'From national restaurant chains to major healthcare systems, we bring the resources and expertise needed to support operations at scale.',
-            ],
-        },
-        {
-            title: 'Who We Serve',
-            paragraphs: ['Our National Accounts team focuses on:'],
-            list: [
-                'Multi-unit restaurant chains (50+ locations)',
-                'Healthcare systems and senior living operators',
-                'Education and university dining programs',
-                'Corporate dining and office food service',
-                'Sports and entertainment venues',
-            ],
-            highlighted: true,
-        },
-    ];
+ const sections = [
+    {
+        title: 'Our Niche',
+        paragraphs: [
+            'We help enterprise customers optimize their supply chain, reduce costs, and maintain consistency across all locations through strategic partnerships and dedicated support.',
+            'This channel represents a critical component of our multi-channel strategy, allowing us to serve diverse customer needs while maintaining operational efficiency and delivering consistent value across all touchpoints.',
+        ],
+    },
+    {
+        title: 'Who We Serve',
+        paragraphs: [
+            'Our customer base spans a diverse range of foodservice operations, each with unique needs and requirements. We\'ve developed specialized capabilities to serve these segments effectively:',
+        ],
+        list: [
+            'National restaurant chains',
+            'Multi-unit operators (50+ locations)',
+            'Healthcare systems',
+            'Educational institutions',
+            'Corporate dining programs',
+        ],
+        highlighted: true,
+    },
+];
 
-    const swotData = {
-        strengths: [
-            {
-                title: 'Strategic Relationships',
-                description:
-                    'Deep partnerships with major operators and decision-makers.',
-            },
-            {
-                title: 'Customized Solutions',
-                description:
-                    'Tailored programs meeting unique requirements of large accounts.',
-            },
-            {
-                title: 'National Scale',
-                description:
-                    'Ability to serve locations across the country consistently.',
-            },
-            {
-                title: 'Dedicated Support',
-                description:
-                    "Specialized account teams focused on each customer's success.",
-            },
-        ],
-        weaknesses: [
-            {
-                title: 'Complex Sales Cycles',
-                description:
-                    'Longer decision timelines with larger organizations.',
-            },
-            {
-                title: 'Price Sensitivity',
-                description: 'Heightened focus on pricing at enterprise scale.',
-            },
-        ],
-        opportunities: [
-            {
-                title: 'Market Consolidation',
-                description:
-                    'Industry consolidation creating larger multi-unit operators.',
-            },
-            {
-                title: 'Supply Chain Expertise',
-                description:
-                    'Increased demand for sophisticated supply chain partners.',
-            },
-            {
-                title: 'Technology Integration',
-                description:
-                    'Digital tools enabling better service to national accounts.',
-            },
-        ],
-        threats: [
-            {
-                title: 'Direct Manufacturer Relationships',
-                description:
-                    'Large operators working directly with manufacturers.',
-            },
-            {
-                title: 'Competitive Pressure',
-                description: 'Intense competition for major account business.',
-            },
-            {
-                title: 'Economic Fluctuations',
-                description:
-                    'Large accounts adjusting strategies during economic changes.',
-            },
-        ],
-    };
+
+   const swotData = {
+  strengths: [
+    {
+      title: 'Skilled Workforce',
+      description: 'Highly–talented and experienced team of professionals.',
+    },
+    {
+      title: 'Robust Distribution Network',
+      description: 'Strong logistics and distribution channels to support nationwide operations.',
+    },
+    {
+      title: 'Advanced Platform',
+      description: 'Innovative technology infrastructure that supports growth and efficiency.',
+    },
+    {
+      title: 'Reporting Capabilities',
+      description:
+        'Ability to deliver comprehensive, customized, and actionable data and reporting to clients for enhanced decision-making.',
+    },
+    {
+      title: 'Industry Knowledge',
+      description: 'Deep expertise in FSE and key market segments.',
+    },
+  ],
+
+  weaknesses: [
+    {
+      title: 'Invoicing & Payment Processing',
+      description:
+        'Complex payment processes that could be streamlined for greater efficiency and reduced customer friction.',
+    },
+    {
+      title: 'Lack of Deep Vendor Relationships',
+      description:
+        'Opportunity to build more direct relationships with vendors for better pricing and flexibility.',
+    },
+    {
+      title: 'Understanding Cost to Serve',
+      description:
+        'Need to develop a deeper comprehension of how to manage our internal and external costs, as well as how we can influence customer behaviors to drive down our costs and improve margins.',
+    },
+  ],
+
+  opportunities: [
+    {
+      title: 'Talent Expansion',
+      description:
+        'Hiring and training initiatives to broaden industry segment knowledge and expand expertise.',
+    },
+    {
+      title: 'Introducing CNA 2.0',
+      description:
+        'Establishing a clear and impactful brand presence in the market to elevate CNA’s visibility and reputation.',
+    },
+    {
+      title: 'Building Stronger Vendor Relationships',
+      description:
+        'Developing deeper, more strategic relationships with key vendors to secure competitive advantages and optimize cost structures.',
+    },
+    {
+      title: 'Forecasting Competitors & Market Strength',
+      description:
+        'Leveraging industry insights to forecast competitor activity and position Clark National Accounts as a market leader.',
+    },
+  ],
+
+  threats: [
+    {
+      title: 'Technology Competition',
+      description:
+        'Potential risks from competitors investing heavily in technology, which could erode our market leadership.',
+    },
+    {
+      title: 'Extended ROI Timelines',
+      description:
+        'Difficulty in securing additional investment due to the often–extended timelines for some programs to become profitable, potentially limiting growth opportunities and hindering innovation.',
+    },
+    {
+      title: 'Delivery Costs and Logistics',
+      description:
+        'Rising warehousing and logistics costs are increasing the cost to serve, challenging our ability to maintain competitive pricing – a challenge that tightens our margins and affects our market positioning.',
+    },
+  ],
+};
+
 
     const approachSections = [
         {
             title: 'Our Approach',
             paragraphs: [
-                "We combine dedicated account management with the breadth of Clark's capabilities to deliver comprehensive solutions. Our team works as strategic partners to help national accounts optimize their supply chain, control costs, and achieve their business objectives.",
+                "Our approach is built on deep understanding of customer needs, continuous innovation, and operational excellence. We combine industry expertise with modern technology to deliver solutions that help our customers succeed.",
+                "Every interaction is an opportunity to demonstrate our commitment to quality, reliability, and customer success. We measure our performance not just by what we sell, but by the value we create and the relationships we build.",
             ],
         },
     ];
@@ -125,14 +164,14 @@ export default function ClarkNationalAccountsPage({
     const navInfo = getNavigationInfo('clark-national-accounts');
 
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-white overflow-x-hidden">
             <Header
                 onNavigate={onNavigate}
                 currentPage="clark-national-accounts"
             />
             <Breadcrumb items={navInfo.breadcrumb} onNavigate={onNavigate} />
 
-            <main className="pt-[110px]">
+            <main className="pt-[110px] overflow-x-hidden w-full">
                 <ChannelDetailHero
                     logo={logo}
                     tagline="Strategic Partnerships for Supply Chain Success"

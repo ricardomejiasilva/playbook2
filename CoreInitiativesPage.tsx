@@ -4,7 +4,7 @@ import { Breadcrumb } from "./components/Breadcrumb";
 import { PageNavigation } from "./components/PageNavigation";
 import { PageType } from "./types/navigation";
 import { getNavigationInfo } from "./types/playbookNavigation";
-import { ChevronRight, TrendingDown, Users, TrendingUp, Target } from "lucide-react";
+import { ChevronRight, TrendingDown, Users, TrendingUp, Target, Star } from "lucide-react";
 
 interface CoreInitiativesPageProps {
   onNavigate: (page: PageType) => void;
@@ -32,7 +32,7 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
       badge: "Initiative 2 of 3",
       title: "Elevate Our Customer Experience",
       description: "Comprehensive programs to enhance service quality, reduce delivery times, and modernize our merchant organization",
-      icon: Users,
+      icon: Star,
       iconBg: "#f9f1ff",
       iconColor: "#AD46FF",
       page: "elevate-customer-experience" as PageType,
@@ -61,7 +61,7 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
   const navInfo = getNavigationInfo("core-initiatives-overview");
   
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white overflow-hidden">
       <Header onNavigate={onNavigate} currentPage="core-initiatives-overview" />
       <Breadcrumb items={navInfo.breadcrumb} onNavigate={onNavigate} />
       
@@ -76,9 +76,9 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
           </div>
 
           {/* Hero Content */}
-          <div className="relative max-w-[1024px] mx-auto px-8 pt-[128px] pb-[128px]">
+          <div className="relative max-w-[1024px] mx-auto px-4 sm:px-6 lg:px-8 pt-[128px] pb-[128px]">
             {/* Badges */}
-            <div className="flex items-center justify-center gap-4 mb-20">
+            <div className="flex flex-wrap items-center justify-center gap-4 mb-20">
               <div className="bg-[rgba(255,255,255,0.15)] border border-[rgba(255,255,255,0.2)] rounded-full px-[21px] py-1 flex items-center gap-2">
                 <Target className="w-5 h-5 text-white" />
                 <span className="font-['DM_Sans:9pt_Regular',sans-serif] text-[14px] text-white" style={{ fontVariationSettings: "'opsz' 9" }}>
@@ -94,12 +94,12 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
             </div>
 
             {/* Heading */}
-            <h1 className="font-['DM_Serif_Display:Regular',sans-serif] text-[56px] leading-[56px] text-white text-center mb-6">
+            <h1 className="font-['DM_Serif_Display:Regular'] text-[56px] leading-[56px] text-white text-center mb-6">
               Core Initiatives
             </h1>
 
             {/* Progress indicator */}
-            <div className="flex items-center justify-center gap-3 mb-8">
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
               <div className="bg-gradient-to-r from-[rgba(0,0,0,0)] to-[rgba(255,255,255,0.5)] h-px w-16" />
               <div className="flex items-center gap-1.5">
                 <div className="bg-white rounded-full w-2 h-2" />
@@ -110,12 +110,12 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
             </div>
 
             {/* Description */}
-            <p className="font-['DM_Sans:9pt_Regular',sans-serif] text-[20px] leading-[32.5px] text-[rgba(255,255,255,0.95)] text-center max-w-[734px] mx-auto mb-12" style={{ fontVariationSettings: "'opsz' 9" }}>
+            <p className="font-['DM_Sans:9pt_Regular',sans-serif] text-[20px] font-thin leading-[32.5px] text-[rgba(255,255,255,0.95)] text-center max-w-[734px] mx-auto mb-12" style={{ fontVariationSettings: "'opsz' 9" }}>
               Three strategic pillars driving operational excellence, customer satisfaction, and sustainable growth across Clark Associates.
             </p>
 
             {/* Initiative Pills */}
-            <div className="grid grid-cols-3 gap-6 max-w-[768px] mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[768px] mx-auto">
               <div className="bg-[rgba(255,255,255,0.1)] border border-[rgba(255,255,255,0.2)] rounded-[14px] px-[25px] pt-[25px] pb-1">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <TrendingDown className="w-5 h-5 text-white opacity-90" strokeWidth={1.67} />
@@ -123,18 +123,18 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
                     01
                   </span>
                 </div>
-                <p className="font-['DM_Sans:9pt_Regular',sans-serif] text-[14px] leading-[20px] text-[rgba(255,255,255,0.8)] text-center" style={{ fontVariationSettings: "'opsz' 9" }}>
+                <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[14px] leading-[20px] text-[rgba(255,255,255,0.8)] text-center" style={{ fontVariationSettings: "'opsz' 9" }}>
                   Cost to Serve
                 </p>
               </div>
               <div className="bg-[rgba(255,255,255,0.1)] border border-[rgba(255,255,255,0.2)] rounded-[14px] px-[25px] pt-[25px] pb-1">
                 <div className="flex items-center justify-center gap-2 mb-2">
-                  <Users className="w-5 h-5 text-white opacity-90" strokeWidth={1.67} />
+                  <Star className="w-5 h-5 text-white opacity-90" strokeWidth={1.67} />
                   <span className="font-['DM_Sans:9pt_Regular',sans-serif] text-[30px] leading-[36px] text-white text-center" style={{ fontVariationSettings: "'opsz' 9" }}>
                     02
                   </span>
                 </div>
-                <p className="font-['DM_Sans:9pt_Regular',sans-serif] text-[14px] leading-[20px] text-[rgba(255,255,255,0.8)] text-center" style={{ fontVariationSettings: "'opsz' 9" }}>
+                <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[14px] leading-[20px] text-[rgba(255,255,255,0.8)] text-center" style={{ fontVariationSettings: "'opsz' 9" }}>
                   Customer Experience
                 </p>
               </div>
@@ -145,7 +145,7 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
                     03
                   </span>
                 </div>
-                <p className="font-['DM_Sans:9pt_Regular',sans-serif] text-[14px] leading-[20px] text-[rgba(255,255,255,0.8)] text-center" style={{ fontVariationSettings: "'opsz' 9" }}>
+                <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[14px] leading-[20px] text-[rgba(255,255,255,0.8)] text-center" style={{ fontVariationSettings: "'opsz' 9" }}>
                   Obtainable Markets
                 </p>
               </div>
@@ -154,16 +154,16 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
         </div>
 
         {/* Main Content */}
-        <div className="max-w-[1280px] mx-auto px-8 py-12">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* Section Header */}
           <div className="mb-12">
             <p className="font-['DM_Sans:Medium',sans-serif] text-[14px] leading-[18px] text-[#007161] tracking-[0.98px] uppercase mb-[34px]" style={{ fontVariationSettings: "'opsz' 14" }}>
               2026 Strategy
             </p>
-            <h2 className="font-['DM_Serif_Display:Regular',sans-serif] text-[48px] leading-[48px] text-slate-800 mb-[16px]">
+            <h2 className="font-['DM_Serif_Display:Regular'] text-[48px] leading-[48px] text-slate-800 mb-[16px]">
               Our Strategic Priorities
             </h2>
-            <p className="font-['DM_Sans:9pt_Regular',sans-serif] text-[18px] leading-[28px] text-[#5b5b5c] max-w-[714px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+            <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-thin text-[18px] leading-[28px] text-[#5b5b5c] max-w-[714px]" style={{ fontVariationSettings: "'opsz' 9" }}>
               Each initiative represents a critical focus area with specific programs and department contributions that drive measurable impact across the organization.
             </p>
           </div>
@@ -172,7 +172,7 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
           <div className="flex flex-col gap-8 mb-12">
             {initiatives.map((initiative) => (
               <div key={initiative.id} className="bg-white border-2 border-[rgba(0,0,0,0.1)] rounded-[14px] p-[26px]">
-                <div className="flex items-start justify-between">
+                <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex-1">
                     {/* Icon and Title */}
                     <div className="flex items-center gap-4 mb-4">
@@ -192,7 +192,7 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
                             {initiative.badge}
                           </span>
                         </div>
-                        <h3 className="font-['DM_Sans:Bold',sans-serif] text-[24px] leading-[24px] text-slate-800" style={{ fontVariationSettings: "'opsz' 14" }}>
+                        <h3 className="font-['DM_Sans:Bold',sans-serif] font-bold text-[24px] leading-[24px] text-slate-800" style={{ fontVariationSettings: "'opsz' 14" }}>
                           {initiative.title}
                         </h3>
                       </div>
@@ -237,11 +237,11 @@ export default function CoreInitiativesPage({ onNavigate }: CoreInitiativesPageP
           </div>
 
           {/* How Initiatives Work Section */}
-          <div className="bg-[rgba(241,245,249,0.5)] border-2 border-[rgba(0,0,0,0.1)] rounded-[14px] px-[34px] p-[34px]">
-            <h2 className="font-['DM_Serif_Display:Regular',sans-serif] text-[32px] leading-[32px] text-slate-800 mb-4">
+          <div className="bg-[rgba(241,245,249,0.5)] border-2 border-[rgba(0,0,0,0.1)] rounded-[14px] px-4 sm:px-6 lg:px-8 py-12">
+            <h2 className="font-['DM_Serif_Display:Regular'] text-[32px] leading-[32px] text-slate-800 mb-4">
               How Initiatives Work
             </h2>
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <p className="font-['DM_Sans:Medium',sans-serif] text-[14px] leading-[18px] text-slate-800 tracking-[0.98px] uppercase mb-2" style={{ fontVariationSettings: "'opsz' 14" }}>
                   Initiative Structure
