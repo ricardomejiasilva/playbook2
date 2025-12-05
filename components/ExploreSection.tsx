@@ -1,9 +1,6 @@
+import Link from "next/link";
 import { TrendingUp, Layers, BookOpen, ChevronRight, Target } from "lucide-react";
-import { PageType } from "../types/navigation";
-
-interface ExploreSectionProps {
-  onNavigate?: (page: PageType) => void;
-}
+import { PageType, getPageUrl } from "../types/navigation";
 
 const cards = [
   {
@@ -32,11 +29,11 @@ const cards = [
   },
 ];
 
-export function ExploreSection({ onNavigate }: ExploreSectionProps) {
+export function ExploreSection() {
   return (
-     <section className="relative py-12 md:py-16 lg:py-20 overflow-hidden bg-[#f2faf8]">
-  <div className="pointer-events-none absolute left-[-120px] top-[-120px] h-[350px] w-[350px] bg-white/80 blur-[100px] rounded-full" />
-  <div className="pointer-events-none absolute right-[-150px] bottom-[-150px] h-[400px] w-[400px] bg-[#b7e8df]/20 blur-[140px] rounded-full" />
+    <section className="relative py-12 md:py-16 lg:py-20 overflow-hidden bg-[#f2faf8]">
+      <div className="pointer-events-none absolute left-[-120px] top-[-120px] h-[350px] w-[350px] bg-white/80 blur-[100px] rounded-full" />
+      <div className="pointer-events-none absolute right-[-150px] bottom-[-150px] h-[400px] w-[400px] bg-[#b7e8df]/20 blur-[140px] rounded-full" />
 
       <div className="max-w-[1280px] mx-auto px-8">
         <div className="text-center mb-12">
@@ -58,19 +55,19 @@ export function ExploreSection({ onNavigate }: ExploreSectionProps) {
               >
                 <card.icon className="w-7 h-7" style={{ color: card.color }} strokeWidth={2} />
               </div>
-              
+
               <h3 className="mb-4 font-['DM_Sans:Bold',sans-serif] font-bold text-[24px] leading-[24px] text-slate-800" style={{ fontVariationSettings: "'opsz' 14" }}>{card.title}</h3>
-              
+
               <p className="text-[#5b5b5c] mb-4 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[16px] leading-[24px]" style={{ fontVariationSettings: "'opsz' 9" }}>{card.description}</p>
-              
-              <button 
-                onClick={() => onNavigate?.(card.page)}
-                className="text-[#007161] hover:text-[#006151] flex items-center gap-1 transition-colors group font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]" 
+
+              <Link
+                href={getPageUrl(card.page)}
+                className="text-[#007161] hover:text-[#006151] flex items-center gap-1 transition-colors group font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]"
                 style={{ fontVariationSettings: "'opsz' 9" }}
               >
                 {card.linkText}
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </Link>
             </div>
           ))}
         </div>

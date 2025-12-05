@@ -1,9 +1,6 @@
+import Link from "next/link";
 import { ClarkLogo } from "./ClarkLogo";
-import { PageType } from "../types/navigation";
-
-interface FooterProps {
-  onNavigate?: (page: PageType) => void;
-}
+import { PageType, getPageUrl } from "../types/navigation";
 
 const quickLinks: { label: string; page: PageType }[] = [
   { label: "Overview", page: "company-overview" },
@@ -19,22 +16,22 @@ const resources: { label: string; page: PageType }[] = [
   { label: "Explore Playbook", page: "explore-playbook" },
 ];
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer() {
   return (
     <footer className="bg-[#0a1628] text-white py-12">
       <div className="max-w-[1280px] mx-auto px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-8">
           {/* Logo and Description */}
           <div className="lg:col-span-6">
-            <button 
-              onClick={() => onNavigate?.("home")}
+            <Link
+              href="/"
               className="flex items-center gap-3 mb-6 hover:opacity-80 transition-opacity"
             >
               <ClarkLogo className="text-white" />
               <div className="h-6 border-l border-white/20 pl-3">
                 <span className="text-white font-['DM_Sans:Medium',sans-serif] font-medium text-[14px] leading-[20px]" style={{ fontVariationSettings: "'opsz' 14" }}>Playbook</span>
               </div>
-            </button>
+            </Link>
             <p className="text-white/70 max-w-md font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[16px] leading-[24px]" style={{ fontVariationSettings: "'opsz' 9" }}>
               Guided by our core values and strategic framework, we deliver exceptional service and solutions to our customers every day at Clark Associates.
             </p>
@@ -46,13 +43,13 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <button 
-                    onClick={() => onNavigate?.(link.page)}
-                    className="text-white/70 hover:text-white transition-colors font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]" 
+                  <Link
+                    href={getPageUrl(link.page)}
+                    className="text-white/70 hover:text-white transition-colors font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]"
                     style={{ fontVariationSettings: "'opsz' 9" }}
                   >
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -64,13 +61,13 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-2">
               {resources.map((link) => (
                 <li key={link.label}>
-                  <button 
-                    onClick={() => onNavigate?.(link.page)}
-                    className="text-white/70 hover:text-white transition-colors font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]" 
+                  <Link
+                    href={getPageUrl(link.page)}
+                    className="text-white/70 hover:text-white transition-colors font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px]"
                     style={{ fontVariationSettings: "'opsz' 9" }}
                   >
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>

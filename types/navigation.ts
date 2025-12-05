@@ -1,21 +1,21 @@
 // Page types based on the sitemap
-export type PageType = 
+export type PageType =
   // Home
   | "home"
-  
+
   // Company section
   | "company-overview"
   | "clark-flywheel"
   | "core-values"
   | "explore-playbook"
-  
+
   // Channels section
   | "channels-overview"
   | "clark-national-accounts"
   | "cfse-11400"
   | "the-restaurant-store"
   | "webstaurant-store"
-  
+
   // Core Initiatives section
   | "core-initiatives-overview"
   | "lowering-cost-to-serve"
@@ -29,7 +29,7 @@ export type PageType =
   | "pursue-obtainable-markets"
   | "channel-initiatives"
   | "catalog-initiatives"
-  
+
   // Departments Forecasts section
   | "departments-forecasts-overview"
   | "supply-chain-distribution"
@@ -47,7 +47,7 @@ export type PageType =
   | "ops-support-services"
   | "order-optimization"
   | "search-engine-marketing"
-  
+
   // Archives
   | "archives";
 
@@ -135,6 +135,11 @@ export function getPageTitle(page: PageType): string {
     "search-engine-marketing": "Search Engine Marketing",
     "archives": "Archives",
   };
-  
+
   return titles[page];
+}
+
+export function getPageUrl(page: PageType): string {
+  if (page === "home") return "/";
+  return `/${page}`;
 }

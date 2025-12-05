@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowUp } from "lucide-react";
-import { PageType } from "../types/navigation";
+import { PageType, getPageUrl } from "../types/navigation";
 import { useEffect, useState } from "react";
 
 interface PageNavigationProps {
@@ -11,10 +12,9 @@ interface PageNavigationProps {
     label: string;
     page: PageType;
   };
-  onNavigate: (page: PageType) => void;
 }
 
-export function PageNavigation({ previousPage, nextPage, onNavigate }: PageNavigationProps) {
+export function PageNavigation({ previousPage, nextPage }: PageNavigationProps) {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -38,8 +38,8 @@ export function PageNavigation({ previousPage, nextPage, onNavigate }: PageNavig
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Previous Page */}
             {previousPage ? (
-              <button
-                onClick={() => onNavigate(previousPage.page)}
+              <Link
+                href={getPageUrl(previousPage.page)}
                 className="group flex items-center gap-3 bg-white border border-[rgba(0,0,0,0.1)] rounded-[10px] px-6 py-4 hover:border-[#007161] hover:bg-[rgba(0,113,97,0.02)] transition-all flex-1 max-w-[400px]"
               >
                 <div className="bg-[#007161] rounded-full p-2 group-hover:bg-[#005a4d] transition-colors">
@@ -53,7 +53,7 @@ export function PageNavigation({ previousPage, nextPage, onNavigate }: PageNavig
                     {previousPage.label}
                   </p>
                 </div>
-              </button>
+              </Link>
             ) : (
               <div className="flex-1 max-w-[400px]" />
             )}
@@ -69,8 +69,8 @@ export function PageNavigation({ previousPage, nextPage, onNavigate }: PageNavig
 
             {/* Next Page */}
             {nextPage ? (
-              <button
-                onClick={() => onNavigate(nextPage.page)}
+              <Link
+                href={getPageUrl(nextPage.page)}
                 className="group flex items-center gap-3 bg-white border border-[rgba(0,0,0,0.1)] rounded-[10px] px-6 py-4 hover:border-[#007161] hover:bg-[rgba(0,113,97,0.02)] transition-all flex-1 max-w-[400px]"
               >
                 <div className="text-right flex-1">
@@ -84,7 +84,7 @@ export function PageNavigation({ previousPage, nextPage, onNavigate }: PageNavig
                 <div className="bg-[#007161] rounded-full p-2 group-hover:bg-[#005a4d] transition-colors">
                   <ChevronRight className="w-5 h-5 text-white" strokeWidth={2} />
                 </div>
-              </button>
+              </Link>
             ) : (
               <div className="flex-1 max-w-[400px]" />
             )}

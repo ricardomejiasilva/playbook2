@@ -1,14 +1,11 @@
+import Link from "next/link";
 import {
   Target,
   Users,
   TrendingUp,
   ArrowRight,
 } from "lucide-react";
-import { PageType } from "../types/navigation";
-
-interface PrinciplesSectionProps {
-  onNavigate?: (page: PageType, hash?: string) => void;
-}
+import { getPageUrl } from "../types/navigation";
 
 const principleCategories = [
   {
@@ -46,9 +43,7 @@ const principleCategories = [
   },
 ];
 
-export function PrinciplesSection({
-  onNavigate,
-}: PrinciplesSectionProps) {
+export function PrinciplesSection() {
   return (
     <section className="bg-white py-20">
       <div className="max-w-[1280px] mx-auto px-8">
@@ -73,24 +68,22 @@ export function PrinciplesSection({
             </p>
           </div>
 
-          <button
-            onClick={() => onNavigate?.("core-values")}
+          <Link
+            href={getPageUrl("core-values")}
             className="bg-white border border-black/10 text-slate-800 px-4 py-2.5 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-2 whitespace-nowrap font-['DM_Sans:Medium',sans-serif] font-medium text-[14px] leading-[20px]"
             style={{ fontVariationSettings: "'opsz' 14" }}
           >
             View All Principles
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {principleCategories.map((category) => (
-            <div
+            <Link
               key={category.title}
-              onClick={() =>
-                onNavigate?.("core-values", category.sectionId)
-              }
-              className="bg-white border-2 border-black/10 rounded-2xl overflow-hidden cursor-pointer hover:border-[#007161]/30 transition-colors"
+              href={`${getPageUrl("core-values")}#${category.sectionId}`}
+              className="bg-white border-2 border-black/10 rounded-2xl overflow-hidden cursor-pointer hover:border-[#007161]/30 transition-colors block"
             >
               <div className="p-6 pb-8">
                 <div className="w-12 h-12 bg-[#007161]/10 rounded-2xl flex items-center justify-center mb-6">
@@ -131,7 +124,7 @@ export function PrinciplesSection({
                   </div>
                 ))}
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

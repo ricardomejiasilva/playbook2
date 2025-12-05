@@ -1,12 +1,9 @@
+import Link from "next/link";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import svgPaths from "../imports/svg-oe020zn4p1";
-import { PageType } from "../types/navigation";
+import { getPageUrl } from "../types/navigation";
 
-interface HeroProps {
-  onNavigate?: (page: PageType) => void;
-}
-
-export function Hero({ onNavigate }: HeroProps) {
+export function Hero() {
   return (
     <section className="relative overflow-hidden flex items-center justify-center bg-[linear-gradient(135deg,rgba(230,247,243,0.3)_0%,white_40%,rgba(0,113,97,0.3)_100%)] min-h-[500px] xs:min-h-[550px] sm:min-h-[650px] md:min-h-[700px] lg:min-h-[800px] py-8 xs:py-10 sm:py-12 md:py-16 lg:py-20">
       {/* Background blur effects */}
@@ -34,8 +31,8 @@ export function Hero({ onNavigate }: HeroProps) {
             {/* Buttons Container */}
             <div className="flex flex-row xs:flex-row gap-3 xs:gap-4 justify-center lg:justify-start px-2 xs:px-0">
               {/* Primary Button */}
-              <button
-                onClick={() => onNavigate?.("core-initiatives-overview")}
+              <Link
+                href={getPageUrl("core-initiatives-overview")}
                 className="bg-[#007161] h-[42px] xs:h-[44px] sm:h-[40px] rounded-[8px] px-3 xs:px-4 cursor-pointer hover:bg-[#006151] transition-colors flex items-center justify-center gap-2 group w-[200px] xs:w-auto"
               >
                 <span className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[18px] xs:leading-[20px] text-[13px] xs:text-[14px] text-white whitespace-nowrap" style={{ fontVariationSettings: "'opsz' 14" }}>
@@ -45,17 +42,17 @@ export function Hero({ onNavigate }: HeroProps) {
                   <path d="M3.33333 8H12.6667" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.33333" />
                   <path d={svgPaths.p1d405500} stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.33333" />
                 </svg>
-              </button>
+              </Link>
 
               {/* Secondary Button */}
-              <button
-                onClick={() => onNavigate?.("core-values")}
+              <Link
+                href={getPageUrl("core-values")}
                 className="bg-white h-[42px] xs:h-[44px] sm:h-[40px] rounded-[8px] px-4 xs:px-6 cursor-pointer hover:bg-gray-50 transition-colors border border-[rgba(0,0,0,0.1)] flex items-center justify-center w-[174px] xs:w-auto"
               >
                 <span className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[18px] xs:leading-[20px] text-[13px] xs:text-[14px] text-slate-800 whitespace-nowrap" style={{ fontVariationSettings: "'opsz' 14" }}>
                   Explore Our Values
                 </span>
-              </button>
+              </Link>
             </div>
           </div>
 
