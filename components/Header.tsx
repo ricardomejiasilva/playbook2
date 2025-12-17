@@ -1,7 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { ChevronDown, Menu, X } from "./Icons";
 import { ClarkLogo } from "./ClarkLogo";
 import { PageType, mainNavigation, getPageUrl } from "../types/navigation";
 
@@ -55,72 +56,58 @@ export function Header({ currentPage = "home" }: HeaderProps) {
                 >
                   {item.label}
                   {item.children && item.children.length > 0 && (
-                    <motion.div
-                      animate={{ rotate: openDropdown === item.label ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
+                    <div
+                      className={`transition-transform duration-200 ${openDropdown === item.label ? 'rotate-180' : ''}`}
                     >
                       <ChevronDown className="w-3 h-3" />
-                    </motion.div>
+                    </div>
                   )}
                   {isActive && (
-                    <motion.div
-                      layoutId="activeNav"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#007161] rounded-full"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
+                    <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#007161] rounded-full" />
                   )}
                 </Link>
 
-                {/* Dropdown Menu with Animation */}
-                <AnimatePresence>
-                  {item.children && item.children.length > 0 && openDropdown === item.label && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute top-full left-0 mt-2 bg-[#0a1628] border border-white/10 rounded-lg shadow-2xl min-w-[260px] py-1 backdrop-blur-sm overflow-hidden z-50"
-                    >
-                      {/* Subtle gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+                {/* Dropdown Menu */}
+                {item.children && item.children.length > 0 && (
+                  <div
+                    className={`absolute top-full left-0 mt-2 bg-[#0a1628] border border-white/10 rounded-lg shadow-2xl min-w-[260px] py-1 backdrop-blur-sm overflow-hidden z-50 transition-all duration-150 ${
+                      openDropdown === item.label
+                        ? 'opacity-100 translate-y-0 pointer-events-auto'
+                        : 'opacity-0 -translate-y-2 pointer-events-none'
+                    }`}
+                  >
+                    {/* Subtle gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
 
-                      {item.children.map((child, index) => {
-                        const isChildActive = currentPage === child.page;
-                        return (
-                          <Link
-                            key={child.label}
-                            href={getPageUrl(child.page)}
-                            onClick={() => setOpenDropdown(null)}
+                    {item.children.map((child) => {
+                      const isChildActive = currentPage === child.page;
+                      return (
+                        <Link
+                          key={child.label}
+                          href={getPageUrl(child.page)}
+                          onClick={() => setOpenDropdown(null)}
+                        >
+                          <div
+                            className={`w-full text-left px-4 py-3 transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px] relative group ${isChildActive
+                                ? 'text-white bg-[#007161]/20'
+                                : 'text-white/90 hover:text-white hover:bg-white/10'
+                              }`}
+                            style={{ fontVariationSettings: "'opsz' 9" }}
                           >
-                            <motion.div
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: index * 0.03 }}
-                              className={`w-full text-left px-4 py-3 transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[14px] leading-[20px] relative group ${isChildActive
-                                  ? 'text-white bg-[#007161]/20'
-                                  : 'text-white/90 hover:text-white hover:bg-white/10'
-                                }`}
-                              style={{ fontVariationSettings: "'opsz' 9" }}
-                            >
-                              <div className="flex items-center gap-2">
-                                {isChildActive && (
-                                  <motion.div
-                                    layoutId="activeDropdown"
-                                    className="w-1 h-1 rounded-full bg-[#007161]"
-                                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                                  />
-                                )}
-                                <span className="group-hover:translate-x-1 transition-transform duration-200">{child.label}</span>
-                              </div>
-                              {/* Hover accent line */}
-                              <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#007161] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-                            </motion.div>
-                          </Link>
-                        );
-                      })}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                            <div className="flex items-center gap-2">
+                              {isChildActive && (
+                                <div className="w-1 h-1 rounded-full bg-[#007161]" />
+                              )}
+                              <span className="group-hover:translate-x-1 transition-transform duration-200">{child.label}</span>
+                            </div>
+                            {/* Hover accent line */}
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#007161] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })}
@@ -137,97 +124,86 @@ export function Header({ currentPage = "home" }: HeaderProps) {
       </div>
 
       {/* Mobile Navigation */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="lg:hidden bg-[rgba(10,22,40,0.98)] backdrop-blur-sm border-t border-white/10 overflow-hidden"
-          >
-            <nav className="max-w-[1280px] mx-auto px-3 xs:px-4 sm:px-6 py-3 xs:py-4 space-y-1 max-h-[calc(100vh-60px)] xs:max-h-[calc(100vh-70px)] sm:max-h-[calc(100vh-80px)] overflow-y-auto">
-              {mainNavigation.map((item) => {
-                const isActive = currentPage === item.page ||
-                  item.children?.some(child => child.page === currentPage);
-                const hasChildren = item.children && item.children.length > 0;
+      <div
+        className={`lg:hidden bg-[rgba(10,22,40,0.98)] backdrop-blur-sm border-t border-white/10 overflow-hidden transition-all duration-300 ${
+          mobileMenuOpen ? 'max-h-[calc(100vh-60px)] opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <nav className="max-w-[1280px] mx-auto px-3 xs:px-4 sm:px-6 py-3 xs:py-4 space-y-1 max-h-[calc(100vh-60px)] xs:max-h-[calc(100vh-70px)] sm:max-h-[calc(100vh-80px)] overflow-y-auto">
+          {mainNavigation.map((item) => {
+            const isActive = currentPage === item.page ||
+              item.children?.some(child => child.page === currentPage);
+            const hasChildren = item.children && item.children.length > 0;
 
-                return (
-                  <div key={item.label} className="space-y-1">
-                    {hasChildren ? (
-                      <button
-                        onClick={() => setMobileOpenDropdown(mobileOpenDropdown === item.label ? null : item.label)}
-                        className={`w-full px-3 xs:px-4 py-2.5 xs:py-3 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[13px] xs:text-[14px] leading-[18px] xs:leading-[20px] flex items-center justify-between ${isActive
-                            ? 'text-white bg-white/10'
-                            : 'text-white/90 hover:text-white hover:bg-white/10'
-                          }`}
-                        style={{ fontVariationSettings: "'opsz' 9" }}
-                      >
-                        <span>{item.label}</span>
-                        <motion.div
-                          animate={{ rotate: mobileOpenDropdown === item.label ? 180 : 0 }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          <ChevronDown className="w-3.5 h-3.5 xs:w-4 xs:h-4" />
-                        </motion.div>
-                      </button>
-                    ) : (
-                      <Link
-                        href={getPageUrl(item.page)}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`w-full px-3 xs:px-4 py-2.5 xs:py-3 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[13px] xs:text-[14px] leading-[18px] xs:leading-[20px] flex items-center justify-between ${isActive
-                            ? 'text-white bg-white/10'
-                            : 'text-white/90 hover:text-white hover:bg-white/10'
-                          }`}
-                        style={{ fontVariationSettings: "'opsz' 9" }}
-                      >
-                        <span>{item.label}</span>
-                      </Link>
-                    )}
+            return (
+              <div key={item.label} className="space-y-1">
+                {hasChildren ? (
+                  <button
+                    onClick={() => setMobileOpenDropdown(mobileOpenDropdown === item.label ? null : item.label)}
+                    className={`w-full px-3 xs:px-4 py-2.5 xs:py-3 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[13px] xs:text-[14px] leading-[18px] xs:leading-[20px] flex items-center justify-between ${isActive
+                        ? 'text-white bg-white/10'
+                        : 'text-white/90 hover:text-white hover:bg-white/10'
+                      }`}
+                    style={{ fontVariationSettings: "'opsz' 9" }}
+                  >
+                    <span>{item.label}</span>
+                    <div
+                      className={`transition-transform duration-200 ${mobileOpenDropdown === item.label ? 'rotate-180' : ''}`}
+                    >
+                      <ChevronDown className="w-3.5 h-3.5 xs:w-4 xs:h-4" />
+                    </div>
+                  </button>
+                ) : (
+                  <Link
+                    href={getPageUrl(item.page)}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`w-full px-3 xs:px-4 py-2.5 xs:py-3 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[13px] xs:text-[14px] leading-[18px] xs:leading-[20px] flex items-center justify-between ${isActive
+                        ? 'text-white bg-white/10'
+                        : 'text-white/90 hover:text-white hover:bg-white/10'
+                      }`}
+                    style={{ fontVariationSettings: "'opsz' 9" }}
+                  >
+                    <span>{item.label}</span>
+                  </Link>
+                )}
 
-                    {/* Mobile Dropdown */}
-                    <AnimatePresence>
-                      {hasChildren && mobileOpenDropdown === item.label && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="pl-2 xs:pl-3 sm:pl-4 space-y-1 overflow-hidden"
+                {/* Mobile Dropdown */}
+                {hasChildren && (
+                  <div
+                    className={`pl-2 xs:pl-3 sm:pl-4 space-y-1 overflow-hidden transition-all duration-200 ${
+                      mobileOpenDropdown === item.label ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}
+                  >
+                    {item.children!.map((child) => {
+                      const isChildActive = currentPage === child.page;
+                      return (
+                        <Link
+                          key={child.label}
+                          href={getPageUrl(child.page)}
+                          onClick={() => {
+                            setMobileMenuOpen(false);
+                            setMobileOpenDropdown(null);
+                          }}
+                          className={`w-full text-left px-3 xs:px-4 py-2 xs:py-2.5 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[12px] xs:text-[13px] sm:text-[14px] leading-[18px] xs:leading-[19px] sm:leading-[20px] flex items-center gap-2 ${isChildActive
+                              ? 'text-white bg-[#007161]/20'
+                              : 'text-white/80 hover:text-white hover:bg-white/10'
+                            }`}
+                          style={{ fontVariationSettings: "'opsz' 9" }}
                         >
-                          {item.children!.map((child) => {
-                            const isChildActive = currentPage === child.page;
-                            return (
-                              <Link
-                                key={child.label}
-                                href={getPageUrl(child.page)}
-                                onClick={() => {
-                                  setMobileMenuOpen(false);
-                                  setMobileOpenDropdown(null);
-                                }}
-                                className={`w-full text-left px-3 xs:px-4 py-2 xs:py-2.5 rounded-lg transition-all duration-200 font-['DM_Sans:9pt_Regular',sans-serif] font-normal text-[12px] xs:text-[13px] sm:text-[14px] leading-[18px] xs:leading-[19px] sm:leading-[20px] flex items-center gap-2 ${isChildActive
-                                    ? 'text-white bg-[#007161]/20'
-                                    : 'text-white/80 hover:text-white hover:bg-white/10'
-                                  }`}
-                                style={{ fontVariationSettings: "'opsz' 9" }}
-                              >
-                                {isChildActive && (
-                                  <div className="w-1 h-1 rounded-full bg-[#007161]" />
-                                )}
-                                <span>{child.label}</span>
-                              </Link>
-                            );
-                          })}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                          {isChildActive && (
+                            <div className="w-1 h-1 rounded-full bg-[#007161]" />
+                          )}
+                          <span>{child.label}</span>
+                        </Link>
+                      );
+                    })}
                   </div>
-                );
-              })}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
 }

@@ -5,9 +5,8 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { PageNavigation } from '@/components/PageNavigation';
-import { PageType } from '@/types/navigation';
 import { getNavigationInfo } from '@/types/playbookNavigation';
-import { ChevronDown, Download } from 'lucide-react';
+import { ChevronDown, Download } from '@/components/Icons';
 import svgPaths from '@/imports/svg-7lwbdp105z';
 
 interface ArchiveCard {

@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ArrowUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowUp } from "./Icons";
 import { PageType, getPageUrl } from "../types/navigation";
 import { useEffect, useState } from "react";
 

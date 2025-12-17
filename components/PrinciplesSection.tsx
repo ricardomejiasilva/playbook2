@@ -1,10 +1,5 @@
 import Link from "next/link";
-import {
-  Target,
-  Users,
-  TrendingUp,
-  ArrowRight,
-} from "lucide-react";
+import { Target, Users, TrendingUp, ArrowRight } from "./Icons";
 import { getPageUrl } from "../types/navigation";
 
 const principleCategories = [

@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight } from './Icons';
 import svgPaths from '../imports/svg-qrds0ro989';
 import { PageType } from '../types/navigation';
 

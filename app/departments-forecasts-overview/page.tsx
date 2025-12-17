@@ -8,7 +8,7 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { PageNavigation } from '@/components/PageNavigation';
 import { PageType } from '@/types/navigation';
 import { getNavigationInfo } from '@/types/playbookNavigation';
-import { Search } from 'lucide-react';
+import { Search } from '@/components/Icons';
 import svgPaths from '@/imports/svg-l8kehqissr';
 
 interface Department {

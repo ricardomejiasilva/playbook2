@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TrendingUp, Layers, BookOpen, ChevronRight, Target } from "lucide-react";
+import { TrendingUp, Target, BookOpen, ChevronRight } from "./Icons";
 import { PageType, getPageUrl } from "../types/navigation";
 
 const cards = [

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight } from './Icons';
 import { PageType, getPageUrl } from '../types/navigation';
 
 interface BreadcrumbProps {

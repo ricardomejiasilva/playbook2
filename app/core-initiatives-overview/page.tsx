@@ -7,7 +7,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { PageNavigation } from "@/components/PageNavigation";
 import { PageType } from "@/types/navigation";
 import { getNavigationInfo } from "@/types/playbookNavigation";
-import { ChevronRight, TrendingDown, Users, TrendingUp, Target, Star } from "lucide-react";
+import { ChevronRight, TrendingDown, TrendingUp, Target, Star } from "@/components/Icons";
 
 export default function CoreInitiativesPage() {
     const initiatives = [

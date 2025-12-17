@@ -1,4 +1,4 @@
-import { Package, Cpu, Briefcase, Truck, Store } from "lucide-react";
+import { Package, Truck, Store } from "./Icons";
 
 // Icon components that match the Figma designs
 export const departmentIcons = {
@@ -106,7 +106,7 @@ export const customerExperienceDepartments = [
     id: "outbound-logistics",
     name: "Outbound Logistics",
     subtitle: "Delivery performance & order tracking",
-    icon: <Truck className="w-6 h-6 text-white" />, // replace with your outbound icon if available
+    icon: <Truck className="w-6 h-6 text-white" />,
     description:
       "Ensuring reliable, on-time delivery and providing customers with visibility into their orders.",
     color: "#ad46ff",
@@ -127,7 +127,7 @@ export const customerExperienceDepartments = [
     id: "inbound-logistics",
     name: "Inbound Logistics",
     subtitle: "Quality inspection & supplier standards",
-    icon: <Package className="w-6 h-6 text-white" />, // replace with inbound icon if available
+    icon: <Package className="w-6 h-6 text-white" />,
     description:
       "Managing supplier quality and ensuring products meet standards before reaching customers.",
     color: "#ad46ff",
@@ -212,59 +212,4 @@ export const obtainableMarketsDepartments = [
       }
     ]
   },
-  // {
-  //   id: "channels-obtainable",
-  //   name: "Channel Teams",
-  //   subtitle: "Market expansion & penetration",
-  //   icon: <Briefcase className="w-6 h-6 text-white" />,
-  //   description: "Identifying and pursuing new customer segments and geographic markets.",
-  //   color: "#00c950",
-  //   actions: [
-  //     {
-  //       title: "Market Analysis",
-  //       description: "Conducting research to identify underserved markets and customer segments with high growth potential."
-  //     },
-  //     {
-  //       title: "Channel Strategy",
-  //       description: "Developing targeted strategies for each channel to maximize market penetration and customer acquisition."
-  //     }
-  //   ]
-  // },
-  // {
-  //   id: "catalog-obtainable",
-  //   name: "Catalog & Product",
-  //   subtitle: "Product expansion & assortment",
-  //   icon: <Package className="w-6 h-6 text-white" />,
-  //   description: "Expanding product offerings to serve new markets and customer needs.",
-  //   color: "#00c950",
-  //   actions: [
-  //     {
-  //       title: "Assortment Expansion",
-  //       description: "Adding new product categories and brands that appeal to target customer segments."
-  //     },
-  //     {
-  //       title: "Market-Specific SKUs",
-  //       description: "Curating product selections tailored to regional preferences and market demands."
-  //     }
-  //   ]
-  // },
-  // {
-  //   id: "marketing-obtainable",
-  //   name: "Marketing & Sales",
-  //   subtitle: "Customer acquisition & growth",
-  //   icon: <Cpu className="w-6 h-6 text-white" />,
-  //   description: "Driving customer acquisition and brand awareness in target markets.",
-  //   color: "#00c950",
-  //   actions: [
-  //     {
-  //       title: "Targeted Campaigns",
-  //       description: "Creating marketing campaigns designed to reach and convert customers in new market segments."
-  //     },
-  //     {
-  //       title: "Sales Enablement",
-  //       description: "Equipping sales teams with tools, training, and resources to effectively serve new markets."
-  //     }
-  //   ]
-  // }
 ];
-

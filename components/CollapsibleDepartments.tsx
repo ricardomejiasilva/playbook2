@@ -1,6 +1,7 @@
+"use client";
+
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { ChevronDown } from "./Icons";
 
 interface DepartmentAction {
   title: string;
@@ -69,61 +70,53 @@ export function CollapsibleDepartments({ departments }: CollapsibleDepartmentsPr
               </div>
 
               {/* Chevron */}
-              <motion.div
-                animate={{ rotate: isOpen ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-                className="shrink-0"
+              <div
+                className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
               >
                 <ChevronDown className="w-4 h-4 text-[#5b5b5c]" />
-              </motion.div>
+              </div>
             </button>
 
             {/* Collapsible Content */}
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
-                  <div className="px-3 sm:px-6 pb-6">
-                    {/* Description */}
-                    <div className="mb-6">
-                      <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[26px] text-[#5b5b5c] text-[16px]" style={{ fontVariationSettings: "'opsz' 9" }}>
-                        {dept.description}
-                      </p>
-                    </div>
+            <div
+              className={`overflow-hidden transition-all duration-250 ease-in-out ${
+                isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+              }`}
+            >
+              <div className="px-3 sm:px-6 pb-6">
+                {/* Description */}
+                <div className="mb-6">
+                  <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[26px] text-[#5b5b5c] text-[16px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+                    {dept.description}
+                  </p>
+                </div>
 
-                    {/* Actions */}
-                    {dept.actions.length > 0 && (
-                      <div className="flex flex-col gap-3">
-                        {dept.actions.map((action, idx) => (
-                          <div
-                            key={idx}
-                            className="relative pl-6"
-                          >
-                            <div
-                              className="absolute left-0 top-0 bottom-0 w-1"
-                              style={{ backgroundColor: dept.color }}
-                            />
-                            <div className="py-2">
-                              <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] text-[14px] text-slate-800 mb-1" style={{ fontVariationSettings: "'opsz' 14" }}>
-                                {action.title}
-                              </p>
-                              <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[20px] text-[#5b5b5c] text-[14px]" style={{ fontVariationSettings: "'opsz' 9" }}>
-                                {action.description}
-                              </p>
-                            </div>
-                          </div>
-                        ))}
+                {/* Actions */}
+                {dept.actions.length > 0 && (
+                  <div className="flex flex-col gap-3">
+                    {dept.actions.map((action, idx) => (
+                      <div
+                        key={idx}
+                        className="relative pl-6"
+                      >
+                        <div
+                          className="absolute left-0 top-0 bottom-0 w-1"
+                          style={{ backgroundColor: dept.color }}
+                        />
+                        <div className="py-2">
+                          <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] text-[14px] text-slate-800 mb-1" style={{ fontVariationSettings: "'opsz' 14" }}>
+                            {action.title}
+                          </p>
+                          <p className="font-['DM_Sans:9pt_Regular',sans-serif] font-normal leading-[20px] text-[#5b5b5c] text-[14px]" style={{ fontVariationSettings: "'opsz' 9" }}>
+                            {action.description}
+                          </p>
+                        </div>
                       </div>
-                    )}
+                    ))}
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                )}
+              </div>
+            </div>
           </div>
         );
       })}
